@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D konfigurator — Red Roof sendvich panel bino</title>
+<meta name="description" content="Red Roof 3D konfiguratori: bazalt yoki penoplast sendvich paneldan ombor, sex, sovutgichli ombor loyihangizni yarating. O'lcham, RAL rang, panel qalinligini tanlang — m², panellar soni va og'irlik aniq hisoblanadi.">
+<link rel="canonical" href="https://redroof.uz/configurator.html">
+<meta property="og:title" content="3D konfigurator — Red Roof">
+<meta property="og:description" content="Sendvich paneldan binoingizni 3D da yarating va narx so'rang.">
+<meta property="og:image" content="https://redroof.uz/img/hero.webp">
+<meta name="theme-color" content="#d01c2b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a precise engineering tool — the building is the hero, controls stay quiet and exact.
+   IDEA: a manufacturer's configurator with a showroom: the building, plus the real panel cut open beside it.
+   PICTURE: the client's own building in true RAL colours, sun, shadows, gutters, flashings; basalt or EPS core up close.
+   COLOUR+TYPE: white panel UI, brand red #d01c2b accent, ink #15171a; Onest.
+   LAYOUT: full-height canvas, 380px side panel; under 760px the panel becomes a bottom sheet. */
+:root{color-scheme:light;--red:#d01c2b;--red2:#a8121f;--ink:#15171a;--mut:#5d636b;--line:#e3e5e8;--soft:#f4f4f5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 Onest,system-ui,sans-serif;color:var(--ink);background:#e9edf1;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:380px minmax(0,1fr);height:100%}
+.side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden;z-index:2}
+.sh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sh img{height:40px;width:auto}
+.sh .back{margin-left:auto;font-size:13px;color:var(--mut);text-decoration:none;white-space:nowrap}
+.sh .back:hover{color:var(--ink)}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;height:30px;min-width:36px;border-radius:999px;font-weight:600;font-size:12px;color:var(--mut);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.scroll{overflow-y:auto;flex:1;padding:6px 18px 18px;overscroll-behavior:contain}
+.intro{padding:12px 0 8px}
+.intro h1{font-size:22px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em;font-weight:600}
+.intro p{margin:0;color:var(--mut);font-size:14px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 0;font-weight:600;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary small{font-weight:500;color:var(--mut);font-size:13px;margin-left:auto}
+summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.body{padding:0 0 18px;display:grid;gap:14px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.types button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:left;cursor:pointer;display:grid;gap:4px;min-height:64px}
+.types button svg{width:34px;height:22px;color:var(--mut)}
+.types button span{font-weight:600;font-size:13px;line-height:1.2}
+.types button[aria-pressed=true]{border-color:var(--red);background:#fff5f6}
+.types button[aria-pressed=true] svg{color:var(--red)}
+.rng label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:4px}
+.rng b{color:var(--ink);font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);height:28px;margin:0}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.sw button{aspect-ratio:1;border-radius:9px;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 -8px 12px -8px rgba(0,0,0,.25);min-height:36px}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
+.cap{font-size:13px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:38px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:500}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.fills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fills button{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0;overflow:hidden;cursor:pointer;text-align:left}
+.fills button i{display:block;height:46px;background-size:cover}
+.fills button span{display:block;padding:7px 10px;font-size:13px;font-weight:600}
+.fills button small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.fills button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;cursor:pointer;min-height:40px}
+.tg input{appearance:none;width:42px;height:24px;border-radius:999px;background:#d3d6da;position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tg input:checked{background:var(--red)}.tg input:checked::after{transform:translateX(18px)}
+.calc{width:100%;border-collapse:collapse;font-size:13px}
+.calc td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.calc td:nth-child(2){color:var(--mut);padding:6px 8px;font-size:12px}
+.calc td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc tr.b td{font-weight:600;color:var(--ink)}
+.calc tr.h td{padding-top:14px;font-size:12px;color:var(--red);font-weight:600;border-bottom:0}
+.sum{border-top:1px solid var(--line);padding:14px 18px 16px;background:#fff;display:grid;gap:12px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kv div{background:var(--soft);border-radius:12px;padding:8px 10px}
+.kv span{display:block;font-size:11.5px;color:var(--mut);line-height:1.25}
+.kv b{font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kv .tot{background:#fff1f2}.kv .tot b{color:var(--red)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:var(--red2)}
+.btn.o{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}.btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.tgm{background:#229ed9;color:#fff}.btn.tgm:hover{background:#1b88bb}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.note{font-size:12px;color:var(--mut);margin:0}
+</style>
+<div class="app">
+<aside class="side" id="side">
+ <div class="sh">
+  <a href="index.html"><img src="img/logo.png" alt="Red Roof" width="190" height="123"></a>
+  <div class="lang" role="group" aria-label="Til"><button type="button" data-l="uz" aria-pressed="true">UZ</button><button type="button" data-l="ru" aria-pressed="false">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <a class="back" href="index.html" data-i="back">← Saytga</a>
+ </div>
+ <div class="scroll">
+  <div class="intro"><h1 data-i="t">3D konfigurator</h1><p data-i="ts">Sendvich paneldan binoingizni yarating — m², panellar soni va og'irlik aniq hisoblanadi.</p></div>
+
+  <details open><summary data-i="s1">Bino turi</summary><div class="body"><div class="types" id="types"></div></div></details>
+
+  <details open><summary><span data-i="s2">O'lchamlar</span><small id="dimcap"></small></summary><div class="body">
+   <div class="rng"><label><span data-i="dL">Uzunligi</span><b id="vL"></b></label><input type="range" id="L" min="12" max="120" step="1"></div>
+   <div class="rng"><label><span data-i="dW">Kengligi</span><b id="vW"></b></label><input type="range" id="W" min="9" max="48" step="1"></div>
+   <div class="rng"><label><span data-i="dH">Devor balandligi</span><b id="vH"></b></label><input type="range" id="H" min="4" max="14" step="0.5"></div>
+   <div class="rng"><label><span data-i="dA">Tom qiyaligi</span><b id="vA"></b></label><input type="range" id="A" min="5" max="25" step="1"></div>
+  </div></details>
+
+  <details open><summary><span data-i="s6">Panel</span><small id="panelcap"></small></summary><div class="body">
+   <div class="cap" data-i="pfl">To'ldiruvchi</div><div class="fills" id="fills"></div>
+   <div class="cap" data-i="pth">Qalinligi, mm</div><div class="seg" id="segTh"></div>
+   <div class="cap" data-i="por">Devor panellari yo'nalishi</div><div class="seg" id="segOr"></div>
+   <button class="btn o" type="button" id="toPanel" data-i="seePanel">Panelni yaqindan ko'rish</button>
+  </div></details>
+
+  <details><summary><span data-i="s3">Devor rangi</span><small id="wallcap"></small></summary><div class="body">
+   <div class="sw" id="swWall"></div>
+   <div class="cap" data-i="band">Dekorativ chiziq</div>
+   <div class="seg" id="segBand"></div>
+   <div class="sw" id="swBand"></div>
+  </div></details>
+
+  <details><summary><span data-i="s4">Tom rangi</span><small id="roofcap"></small></summary><div class="body"><div class="sw" id="swRoof"></div></div></details>
+
+  <details><summary><span data-i="s5">Darvozalar</span><small id="gatecap"></small></summary><div class="body">
+   <div class="seg" id="segGates"></div>
+   <div class="sw" id="swGate"></div>
+  </div></details>
+
+  <details><summary data-i="s7">Qo'shimchalar</summary><div class="body">
+   <label class="tg"><span data-i="x1">Lentali derazalar</span><input type="checkbox" id="xWin"></label>
+   <label class="tg"><span data-i="x2">Tom yorug'lik fonarlari</span><input type="checkbox" id="xSky"></label>
+   <label class="tg"><span data-i="x3">Sovutish bloklari</span><input type="checkbox" id="xCold"></label>
+   <label class="tg"><span data-i="x4">O'lcham yozuvlari</span><input type="checkbox" id="xDim" checked></label>
+   <label class="tg"><span data-i="x5">Masshtab: odam va yuk mashinasi</span><input type="checkbox" id="xScale" checked></label>
+   <label class="tg"><span data-i="x7">Daraxtlar</span><input type="checkbox" id="xTree" checked></label>
+   <div class="rng"><label><span data-i="x6">Quyosh holati</span><b id="vSun"></b></label><input type="range" id="sun" min="7" max="19" step="0.25" value="15"></div>
+  </div></details>
+
+  <details><summary data-i="s8">Batafsil hisob</summary><div class="body"><table class="calc" id="calc"></table><p class="note" data-i="nt">Sof maydon — tashqi o'lchamlar bo'yicha, darvoza, eshik va derazalar ayirilgan. Buyurtma maydoni — panellarning kesish bilan haqiqiy uzunligi. Aniq spetsifikatsiyani muhandisimiz tayyorlaydi.</p></div></details>
+ </div>
+ <div class="sum">
+  <div class="kv">
+   <div><span data-i="k1">Devor, sof</span><b id="kWall"></b></div>
+   <div><span data-i="k2">Tom, sof</span><b id="kRoof"></b></div>
+   <div class="tot"><span data-i="k3">Jami, sof</span><b id="kTot"></b></div>
+   <div><span data-i="k7">Buyurtma</span><b id="kOrd"></b></div>
+   <div><span data-i="k4">Panellar</span><b id="kPcs"></b></div>
+   <div><span data-i="k5">Og'irligi</span><b id="kMass"></b></div>
+  </div>
+  <div class="acts"><button class="btn r" id="order" type="button" data-i="ord">Narx so'rash</button><button class="btn o" id="share" type="button" data-i="shr">Ulashish</button></div>
+ </div>
+</aside>
+
+<style>
+.stage{position:relative;overflow:hidden;background:linear-gradient(#b9cfe3,#eef2f5)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.tools{position:absolute;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:2}
+.tools button{height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.94);box-shadow:0 4px 14px -6px rgba(0,0,0,.3);cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tools button.pv{background:var(--red);color:#fff}.tools button.pv[aria-pressed=true]{background:var(--ink)}
+.tools svg{width:18px;height:18px}
+.tag{position:absolute;left:0;top:0;pointer-events:none;background:rgba(21,23,26,.82);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap;z-index:1}
+.tag.s{background:var(--red);pointer-events:auto;cursor:pointer}
+.tag.l{background:#fff;color:var(--ink);font-weight:500;border-radius:8px;padding:6px 10px;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);white-space:normal;max-width:220px;line-height:1.3}
+.tag.l b{display:block;font-weight:600}
+.tag.l::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--red);transform:translateY(-50%);box-shadow:0 0 0 3px #fff}
+.hint{position:absolute;left:16px;bottom:16px;font-size:12px;color:#3c4148;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:999px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:var(--mut);text-align:center;padding:20px}
+.pcard{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;border-radius:16px;box-shadow:0 14px 40px -16px rgba(0,0,0,.45);padding:12px;display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;z-index:3;max-width:calc(100% - 24px)}
+.pcard.on{display:flex}
+.pcard .seg button{height:36px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:.25s;z-index:20;max-width:90%;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(10,11,13,.6);display:none;place-items:center;z-index:10;padding:16px}
+.modal.on{display:grid}
+.modal>div{background:#fff;border-radius:18px;padding:18px;max-width:640px;width:100%;display:grid;gap:12px;max-height:calc(100vh - 32px);overflow:auto}
+.modal h3{margin:0;font-size:19px}
+.modal img{width:100%;border-radius:10px}
+.modal textarea{width:100%;height:190px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;resize:vertical;background:var(--soft)}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:46vh minmax(0,1fr)}
+ .stage{grid-row:1}.side{grid-row:2;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;margin-top:-14px;overflow-y:auto;overscroll-behavior:contain}
+ .scroll{overflow:visible;flex:none;padding:4px 14px 14px}
+ .tools{top:10px;right:10px;gap:6px}.tools button{height:40px;min-width:40px;padding:0 10px}.tools .lbl{display:none}
+ .hint,.intro{display:none}.sh{padding:12px 14px}
+ .sum{position:sticky;bottom:0;box-shadow:0 -8px 20px -12px rgba(0,0,0,.25);gap:8px;padding:10px 14px}
+ .kv{gap:6px}.kv div{padding:6px 8px}.kv div:nth-child(n+4){display:none}.kv b{font-size:15px}
+ .pcard{bottom:8px;padding:8px;gap:6px}
+}
+</style>
+<section class="stage" id="stage" aria-label="3D ko'rinish">
+ <canvas id="cv"></canvas>
+ <div class="load" id="load" data-i="ld">3D model yuklanmoqda…</div>
+ <div class="tools">
+  <button type="button" data-view="iso" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 3 6v8l7 4 7-4V6zM3 6l7 4 7-4M10 10v8"/></svg><span class="lbl">3D</span></button>
+  <button type="button" data-view="front" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17V8l7-5 7 5v9zM8 17v-5h4v5"/></svg><span class="lbl" data-i="vf">Old</span></button>
+  <button type="button" data-view="side" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16V8h16v8zM2 8l3-4h10l3 4"/></svg><span class="lbl" data-i="vs">Yon</span></button>
+  <button type="button" data-view="top" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="12"/><path d="M3 10h14"/></svg><span class="lbl" data-i="vt">Tepa</span></button>
+  <button type="button" class="pv" data-view="panel" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l8-4 8 4-8 4zM2 8v3l8 4 8-4V8"/></svg><span class="lbl" data-i="vp">Panel</span></button>
+  <button type="button" id="spin" aria-pressed="false" aria-label="Aylantirish"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v3h-3"/></svg></button>
+  <button type="button" id="snap" aria-label="Rasm olish"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="16" height="12" rx="2"/><circle cx="10" cy="11" r="3.2"/><path d="M7 5l1.5-2h3L13 5"/></svg></button>
+ </div>
+ <div id="tags"></div>
+ <div class="pcard" id="pcard">
+  <div class="seg" id="pcFill"></div>
+  <div class="seg" id="pcTh"></div>
+  <button class="btn o" type="button" id="explode" data-i="exp" style="min-height:36px">Qatlamlarni ajratish</button>
+  <button class="btn o" type="button" id="pcBack" data-i="pback" style="min-height:36px">← Binoga</button>
+ </div>
+ <div class="hint" data-i="hint">Aylantirish: sichqoncha · Yaqinlashtirish: g'ildirakcha · Panelni bosing</div>
+</section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="snapM" role="dialog" aria-modal="true"><div><img id="snapImg" alt="Loyiha rasmi"><div class="row"><a class="btn r" id="dl" download="RedRoof-loyiha.png" data-i="dl">Yuklab olish</a><button class="btn o" type="button" data-close data-i="cl">Yopish</button><span class="note" data-i="dlh">Yuklanmasa, rasmni bosib turib saqlang.</span></div></div></div>
+<div class="modal" id="ordM" role="dialog" aria-modal="true" aria-labelledby="ordH"><div>
+ <h3 id="ordH" data-i="oh">So'rovingiz tayyor</h3>
+ <p class="note" data-i="ohs">Menejerni tanlang: matn avtomatik nusxalanadi va Telegram chat ochiladi — xabar maydoniga joylashtiring (Paste) va yuboring.</p>
+ <textarea id="ordTxt" readonly></textarea>
+ <div class="row" id="tgBtns"></div>
+ <div class="row"><button class="btn o" type="button" id="copyTxt" data-i="cpy">Matnni nusxalash</button><button class="btn o" type="button" data-close data-i="cl">Yopish</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ================= data ================= */
+const TG=[["+998942120807","+998 94 212 08 07"],["+998776490080","+998 77 649 00 80"]];
+// RAL — standard sRGB references (closer to real panels than flat UI swatches)
+const RAL=[["9003","#ECECE7"],["9002","#D7D5CB"],["9010","#F1ECE1"],["7004","#9B9B9B"],["7040","#9DA1AA"],["7016","#383E42"],["9005","#151618"],["3005","#5E2129"],["3009","#642424"],["3020","#BB1E10"],["3011","#781F19"],["1019","#A48F7A"]];
+const TH=[50,80,100,120,150,200];
+// basalt wool: catalogue masses (0.5 mm skins); EPS: 2 skins ≈ 8.6 kg/m² + 20 kg/m³ core
+const MASS_B={50:16,80:20.4,100:23.3,120:26.2,150:30.6,200:38};
+const massOf=(th,f)=>f===0?MASS_B[th]:8.6+.02*th;
+const LAMBDA=[.041,.038];
+const SPAN={50:3,80:4,100:4.5,120:5,150:6,200:6};
+const PRE={
+ ombor:{L:48,W:24,H:8,A:10,wall:0,roof:3,band:1,bandC:5,gates:2,gateC:5,th:2,fill:1,or:0,win:1,sky:0,cold:0},
+ sex:{L:60,W:30,H:10,A:8,wall:1,roof:0,band:3,bandC:9,gates:2,gateC:9,th:3,fill:0,or:0,win:1,sky:1,cold:0},
+ sovuq:{L:36,W:18,H:7,A:7,wall:0,roof:0,band:0,bandC:5,gates:1,gateC:0,th:5,fill:1,or:1,win:0,sky:0,cold:1},
+ savdo:{L:24,W:15,H:6,A:12,wall:2,roof:10,band:2,bandC:9,gates:1,gateC:5,th:3,fill:0,or:0,win:1,sky:0,cold:0}};
+const ICON={ombor:'<path d="M2 20V9l14-7 14 7v11M8 20v-7h8v7"/>',sex:'<path d="M2 20V8l8 4V8l8 4V8l8 4V3h4v17z"/>',sovuq:'<path d="M2 20V8h28v12M16 9v10M11 11l10 6M21 11l-10 6"/>',savdo:'<path d="M2 20V7h28v13M2 11h28M8 20v-6h7v6M19 14h7v3h-7z"/>'};
+const TGI='<svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>';
+
+const T={
+uz:{back:"← Saytga",t:"3D konfigurator",ts:"Sendvich paneldan binoingizni yarating — m², panellar soni va og'irlik aniq hisoblanadi.",s1:"Bino turi",s2:"O'lchamlar",dL:"Uzunligi",dW:"Kengligi",dH:"Devor balandligi",dA:"Tom qiyaligi",s3:"Devor rangi",band:"Dekorativ chiziq",s4:"Tom rangi",s5:"Darvozalar",s6:"Panel",pth:"Qalinligi, mm",pfl:"To'ldiruvchi",por:"Devor panellari yo'nalishi",seePanel:"Panelni yaqindan ko'rish",s7:"Qo'shimchalar",x1:"Lentali derazalar",x2:"Tom yorug'lik fonarlari",x3:"Sovutish bloklari",x4:"O'lcham yozuvlari",x5:"Masshtab: odam va yuk mashinasi",x6:"Quyosh holati",x7:"Daraxtlar",s8:"Batafsil hisob",
+k1:"Devor, sof",k2:"Tom, sof",k3:"Jami, sof",k7:"Buyurtma",k4:"Panellar",k5:"Og'irligi",ord:"Narx so'rash",shr:"Ulashish",
+nt:"Sof maydon — tashqi o'lchamlar bo'yicha, darvoza, eshik va derazalar ayirilgan. Buyurtma maydoni — panellarning kesish bilan haqiqiy uzunligi. Aniq spetsifikatsiyani muhandisimiz tayyorlaydi.",
+ld:"3D model yuklanmoqda…",vf:"Old",vs:"Yon",vt:"Tepa",vp:"Panel",hint:"Aylantirish: sichqoncha · Yaqinlashtirish: g'ildirakcha · Panelni bosing",dl:"Yuklab olish",cl:"Yopish",dlh:"Yuklanmasa, rasmni bosib turib saqlang.",exp:"Qatlamlarni ajratish",exp2:"Qatlamlarni birlashtirish",pback:"← Binoga",
+oh:"So'rovingiz tayyor",ohs:"Menejerni tanlang: matn avtomatik nusxalanadi va Telegram chat ochiladi — xabar maydoniga joylashtiring (Paste) va yuboring.",cpy:"Matnni nusxalash",
+types:{ombor:"Ombor / angar",sex:"Ishlab chiqarish sexi",sovuq:"Sovutgichli ombor",savdo:"Savdo paviloni"},bands:["Yo'q","Pastda","Tepada","Ikkalasi"],bandsV:["Yo'q","Burchaklarda"],gates:"ta",none:"Yo'q",or:["Gorizontal","Vertikal"],
+fill:["Bazalt paxta","Penoplast"],fillS:["yonmaydi, A1 · λ 0,041","yengil, arzon · λ 0,038"],
+pcs:"dona",t_:"t",m:"m",sample:"Panel namunasi — bosing",copied:"Havola nusxalandi — yuboring!",copyFail:"Havola: ",txtCopied:"Matn nusxalandi — Telegram'da joylashtiring (Paste) va yuboring",txtCopied2:"Matn nusxalandi",copyNo:"Avtomatik nusxalanmadi — matnni belgilab nusxalang",nolib:"3D kutubxona yuklanmadi. Internet aloqasini tekshirib, sahifani yangilang.",
+lay:{top:["Tashqi qoplama","Po'lat 0,5 mm, rux + polimer"],core:["To'ldiruvchi",""],bot:["Ichki qoplama","Po'lat 0,5 mm, RAL 9002"],lock:["Qulf birikma","Yashirin, zichlagichli"],roof:["Tom paneli","Trapetsiya profil, qovurg'a 40 mm"],wallS:["Devor paneli","Mikroprofil, ishchi kengligi 1000 mm"]},
+c:{h1:"Devorlar",long:"Uzun devorlar",gab:"Torets devorlar",gates:"Darvozalar",door:"Eshik",win:"Lentali derazalar",wallNet:"Devor, sof",h2:"Tom",roof:"Tom qiyaliklari",ovr:"chiqishlar bilan",roofNet:"Tom, sof",tot:"Jami sof maydon",h3:"Buyurtma (kesish bilan)",wp:"Devor panellari",rp:"Tom panellari",ord:"Buyurtma maydoni",waste:"Kesish chiqindisi",h4:"Fasonli elementlar",ridge:"Konyok",corner:"Burchak elementlari",rake:"Shamol plankasi",gutter:"Tarnov",pipe:"Suv quvurlari",plinth:"Sokol otlivi",frame:"Teshik ramkalari",joint:"Birikma nashchelniklari",flTot:"Jami fasonli",h5:"Xususiyatlar",mass:"Og'irligi",r:"Issiqlik qarshiligi R",span:"Maks. oraliq (tom)",pcsU:"dona",xL:"uz."},
+msg:"Assalomu alaykum! Red Roof 3D konfiguratoridan so'rov:",mT:"Bino turi",mD:"O'lchamlar",mWall:"Devor",mRoof:"Tom",mGate:"Darvozalar",mPan:"Panel",mExtra:"Qo'shimcha",mNet:"Sof maydon",mOrd:"Buyurtma",mFl:"Fasonli elementlar",mLink:"Loyiha havolasi",xs:["lentali derazalar","tom fonarlari","sovutish bloklari"]},
+ru:{back:"← На сайт",t:"3D-конфигуратор",ts:"Соберите здание из сэндвич-панелей — площадь, количество и масса считаются точно.",s1:"Тип здания",s2:"Размеры",dL:"Длина",dW:"Ширина",dH:"Высота стен",dA:"Уклон кровли",s3:"Цвет стен",band:"Декоративная полоса",s4:"Цвет кровли",s5:"Ворота",s6:"Панель",pth:"Толщина, мм",pfl:"Наполнитель",por:"Раскладка стеновых панелей",seePanel:"Рассмотреть панель вблизи",s7:"Дополнительно",x1:"Ленточное остекление",x2:"Световые фонари на кровле",x3:"Холодильные блоки",x4:"Подписи размеров",x5:"Масштаб: человек и фура",x6:"Положение солнца",x7:"Деревья",s8:"Подробный расчёт",
+k1:"Стены, чисто",k2:"Кровля, чисто",k3:"Итого, чисто",k7:"К заказу",k4:"Панелей",k5:"Масса",ord:"Запросить цену",shr:"Поделиться",
+nt:"Чистая площадь — по наружным размерам за вычетом ворот, двери и окон. Площадь к заказу — фактическая длина панелей с учётом раскроя. Точную спецификацию подготовит наш инженер.",
+ld:"Загрузка 3D-модели…",vf:"Фасад",vs:"Бок",vt:"Сверху",vp:"Панель",hint:"Вращение: мышь · Масштаб: колесо · Нажмите на панель",dl:"Скачать",cl:"Закрыть",dlh:"Если не скачалось — нажмите и удерживайте изображение.",exp:"Разобрать на слои",exp2:"Собрать слои",pback:"← К зданию",
+oh:"Заявка готова",ohs:"Выберите менеджера: текст скопируется автоматически и откроется чат Telegram — вставьте его в поле сообщения и отправьте.",cpy:"Скопировать текст",
+types:{ombor:"Склад / ангар",sex:"Производственный цех",sovuq:"Холодильный склад",savdo:"Торговый павильон"},bands:["Нет","Снизу","Сверху","Обе"],bandsV:["Нет","По углам"],gates:"шт",none:"Нет",or:["Горизонтально","Вертикально"],
+fill:["Базальтовая вата","Пенополистирол"],fillS:["негорючая, A1 · λ 0,041","лёгкий, доступный · λ 0,038"],
+pcs:"шт",t_:"т",m:"м",sample:"Образец панели — нажмите",copied:"Ссылка скопирована — отправьте её!",copyFail:"Ссылка: ",txtCopied:"Текст скопирован — вставьте его в Telegram и отправьте",txtCopied2:"Текст скопирован",copyNo:"Не удалось скопировать — выделите текст вручную",nolib:"3D-библиотека не загрузилась. Проверьте интернет и обновите страницу.",
+lay:{top:["Наружная обшивка","Сталь 0,5 мм, цинк + полимер"],core:["Наполнитель",""],bot:["Внутренняя обшивка","Сталь 0,5 мм, RAL 9002"],lock:["Замок","Скрытый, с уплотнителем"],roof:["Кровельная панель","Трапеция, высота ребра 40 мм"],wallS:["Стеновая панель","Микропрофиль, рабочая ширина 1000 мм"]},
+c:{h1:"Стены",long:"Продольные стены",gab:"Торцевые стены",gates:"Ворота",door:"Дверь",win:"Ленточные окна",wallNet:"Стены, чисто",h2:"Кровля",roof:"Скаты кровли",ovr:"со свесами",roofNet:"Кровля, чисто",tot:"Итого чистая площадь",h3:"К заказу (с раскроем)",wp:"Стеновые панели",rp:"Кровельные панели",ord:"Площадь к заказу",waste:"Отходы раскроя",h4:"Доборные элементы",ridge:"Конёк",corner:"Угловые элементы",rake:"Ветровая планка",gutter:"Водосточный желоб",pipe:"Водосточные трубы",plinth:"Цокольный отлив",frame:"Обрамление проёмов",joint:"Нащельники стыков",flTot:"Итого доборных",h5:"Характеристики",mass:"Масса",r:"Термосопротивление R",span:"Макс. пролёт (кровля)",pcsU:"шт",xL:"дл."},
+msg:"Здравствуйте! Заявка из 3D-конфигуратора Red Roof:",mT:"Тип здания",mD:"Размеры",mWall:"Стены",mRoof:"Кровля",mGate:"Ворота",mPan:"Панель",mExtra:"Дополнительно",mNet:"Чистая площадь",mOrd:"К заказу",mFl:"Доборные элементы",mLink:"Ссылка на проект",xs:["ленточное остекление","световые фонари","холодильные блоки"]},
+en:{back:"← Website",t:"3D configurator",ts:"Build your sandwich-panel building — area, piece count and weight are calculated precisely.",s1:"Building type",s2:"Dimensions",dL:"Length",dW:"Width",dH:"Wall height",dA:"Roof pitch",s3:"Wall colour",band:"Decorative stripe",s4:"Roof colour",s5:"Gates",s6:"Panel",pth:"Thickness, mm",pfl:"Core",por:"Wall panel layout",seePanel:"See the panel up close",s7:"Extras",x1:"Ribbon windows",x2:"Roof skylights",x3:"Refrigeration units",x4:"Dimension labels",x5:"Scale: person and truck",x6:"Sun position",x7:"Trees",s8:"Detailed calculation",
+k1:"Walls, net",k2:"Roof, net",k3:"Total, net",k7:"To order",k4:"Panels",k5:"Weight",ord:"Request a price",shr:"Share",
+nt:"Net area — by outer dimensions, minus gates, door and windows. Order area — actual panel lengths including cutting. Our engineer prepares the exact specification.",
+ld:"Loading 3D model…",vf:"Front",vs:"Side",vt:"Top",vp:"Panel",hint:"Rotate: mouse · Zoom: wheel · Click the panel",dl:"Download",cl:"Close",dlh:"If it does not download, press and hold the image to save.",exp:"Separate the layers",exp2:"Join the layers",pback:"← Building",
+oh:"Your request is ready",ohs:"Choose a manager: the text is copied automatically and a Telegram chat opens — paste it into the message box and send.",cpy:"Copy text",
+types:{ombor:"Warehouse / hangar",sex:"Production hall",sovuq:"Cold store",savdo:"Retail pavilion"},bands:["None","Bottom","Top","Both"],bandsV:["None","At corners"],gates:"",none:"None",or:["Horizontal","Vertical"],
+fill:["Basalt wool","EPS (polystyrene)"],fillS:["non-combustible, A1 · λ 0.041","light, affordable · λ 0.038"],
+pcs:"pcs",t_:"t",m:"m",sample:"Panel sample — click",copied:"Link copied — send it!",copyFail:"Link: ",txtCopied:"Text copied — paste it in Telegram and send",txtCopied2:"Text copied",copyNo:"Could not copy — select the text manually",nolib:"The 3D library did not load. Check your connection and reload.",
+lay:{top:["Outer skin","0.5 mm steel, zinc + polymer"],core:["Core",""],bot:["Inner skin","0.5 mm steel, RAL 9002"],lock:["Joint","Hidden, with seal"],roof:["Roof panel","Trapezoid, 40 mm ribs"],wallS:["Wall panel","Micro-profile, 1000 mm cover width"]},
+c:{h1:"Walls",long:"Long walls",gab:"Gable walls",gates:"Gates",door:"Door",win:"Ribbon windows",wallNet:"Walls, net",h2:"Roof",roof:"Roof slopes",ovr:"with overhangs",roofNet:"Roof, net",tot:"Total net area",h3:"To order (with cutting)",wp:"Wall panels",rp:"Roof panels",ord:"Order area",waste:"Cutting waste",h4:"Flashings",ridge:"Ridge",corner:"Corner trims",rake:"Rake trim",gutter:"Gutter",pipe:"Downpipes",plinth:"Base flashing",frame:"Opening trims",joint:"Joint cover strips",flTot:"Flashings total",h5:"Properties",mass:"Weight",r:"Thermal resistance R",span:"Max. span (roof)",pcsU:"pcs",xL:"len."},
+msg:"Hello! Request from the Red Roof 3D configurator:",mT:"Building type",mD:"Dimensions",mWall:"Walls",mRoof:"Roof",mGate:"Gates",mPan:"Panel",mExtra:"Extras",mNet:"Net area",mOrd:"To order",mFl:"Flashings",mLink:"Project link",xs:["ribbon windows","roof skylights","refrigeration units"]}};
+
+/* ================= state ================= */
+let S=Object.assign({type:'ombor',dim:1,scale:1,tree:1},PRE.ombor);
+let L='uz',VIEW='iso',EXP=0;
+try{const l=localStorage.getItem('rr-lang');if(T[l])L=l}catch(e){}
+const clampI=(v,n)=>Math.max(0,Math.min(n-1,Math.round(v)||0));
+function readHash(){const h=location.hash.slice(1);if(!h.startsWith('c-'))return;const a=h.slice(2).split('-').map(Number);if(a.length<17||a.some(isNaN))return;
+ const k=Object.keys(PRE);Object.assign(S,{type:k[a[0]]||'ombor',L:Math.min(120,Math.max(12,a[1])),W:Math.min(48,Math.max(9,a[2])),H:Math.min(14,Math.max(4,a[3]/10)),A:Math.min(25,Math.max(5,a[4])),wall:clampI(a[5],12),roof:clampI(a[6],12),band:clampI(a[7],4),bandC:clampI(a[8],12),gates:clampI(a[9],5),gateC:clampI(a[10],12),th:clampI(a[11],6),fill:clampI(a[12],2),or:clampI(a[13],2),win:a[14]?1:0,sky:a[15]?1:0,cold:a[16]?1:0})}
+function hashOf(){return 'c-'+[Object.keys(PRE).indexOf(S.type),S.L,S.W,Math.round(S.H*10),S.A,S.wall,S.roof,S.band,S.bandC,S.gates,S.gateC,S.th,S.fill,S.or,S.win,S.sky,S.cold].join('-')}
+readHash();
+
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>(Math.round(n*10**d)/10**d).toLocaleString(L==='en'?'en-US':'ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d}).replace(/ /g,' ');
+const f1=n=>fmt(n,Number.isInteger(+(+n).toFixed(2))?0:(Number.isInteger(+(n*10).toFixed(2))?1:2));
+
+/* ================= exact quantities ================= */
+const OV_E=.3,OV_G=.2,PW=1.0,PMAX=12,EPS=1e-9;
+function gateSize(){const n=Math.max(1,S.gates);let w=Math.min(5,(S.W-2)/(n*1.35));w=Math.max(2.5,Math.round(w*2)/2);return {w,h:Math.min(Math.round((S.H-1.2)*2)/2,S.type==='savdo'?3:4.5)}}
+function calc(){
+ const a=S.A*Math.PI/180,W=S.W,Lb=S.L,H=S.H,th=TH[S.th],t=th/1000;
+ const rise=W/2*Math.tan(a),hw=W/2+OV_E,slope=hw/Math.cos(a),Lr=Lb+2*OV_G,g=gateSize();
+ const winLen=S.win&&Lb>6?Lb-4:0;
+ const longA=2*Lb*H,gabA=2*(W*H+W*rise/2),gatesA=S.gates*g.w*g.h,doorA=1.0*2.1,winA=2*winLen*1.0;
+ const wallNet=longA+gabA-gatesA-doorA-winA,roofNet=2*slope*Lr;
+ // ordered wall panels
+ let wOrd=0,wPcs=0;const wList={};const addP=(len,n=1)=>{if(len<=.05)return;const k=Math.ceil(len/PMAX-EPS),l=len/k;wPcs+=k*n;wOrd+=len*PW*n;const key=l.toFixed(2);wList[key]=(wList[key]||0)+k*n};
+ if(S.or===0){const rows=Math.ceil(H/PW-EPS);addP(Lb,2*rows);const rg=Math.ceil((H+rise)/PW-EPS);for(let k=0;k<rg;k++){const y=k*PW;const w=y<H-EPS?W:W*(1-(y-H)/rise);addP(w,2)}}
+ else{const cols=Math.ceil(Lb/PW-EPS);addP(H,2*cols);const cg=Math.ceil(W/PW-EPS);for(let i=0;i<cg;i++){const x0=-W/2+i*PW,x1=Math.min(W/2,x0+PW);const xc=(x0<0&&x1>0)?0:Math.min(Math.abs(x0),Math.abs(x1));addP(H+rise*(1-xc/(W/2)),2)}}
+ const rCols=Math.ceil(Lr/PW-EPS),rK=Math.ceil(slope/PMAX-EPS),rPcs=2*rCols*rK,rOrd=2*rCols*PW*slope,rLen=slope/rK;
+ const ord=wOrd+rOrd,net=wallNet+roofNet;
+ // flashings (running metres)
+ const pipesN=2*Math.max(2,Math.ceil(Lb/24)+1),eaveY=H+.3;
+ const fl={ridge:Lr,corner:4*H,rake:4*slope,gutter:2*Lr,pipe:pipesN*eaveY,plinth:2*(Lb+W)-S.gates*g.w-1,frame:S.gates*(2*g.h+g.w)+(2*2.1+1)+(winLen?2*(2*winLen+2):0),joint:S.or===0?2*Math.max(0,Math.ceil(Lb/PMAX-EPS)-1)*H:0};
+ const flTot=Object.values(fl).reduce((s,v)=>s+v,0);
+ return {a,t,th,rise,hw,slope,Lr,g,winLen,longA,gabA,gatesA,doorA,winA,wallNet,roofNet,net,wOrd,wPcs,wList,rCols,rK,rPcs,rOrd,rLen,ord,pcs:wPcs+rPcs,fl,flTot,pipesN,mass:net*massOf(th,S.fill)/1000,R:t/LAMBDA[S.fill],ridge:H+rise};
+}
+
+/* ================= UI ================= */
+function swatches(id,key){$(id).innerHTML=RAL.map((r,i)=>`<button type="button" style="background:${r[1]}" aria-label="RAL ${r[0]}" title="RAL ${r[0]}" data-k="${key}" data-v="${i}"></button>`).join('')}
+swatches('swWall','wall');swatches('swRoof','roof');swatches('swBand','bandC');swatches('swGate','gateC');
+function seg(id,key,labels){$(id).innerHTML=labels.map((t,i)=>`<button type="button" data-k="${key}" data-v="${i}">${t}</button>`).join('')}
+let coreURL=['',''];
+function buildSegs(){const t=T[L];
+ seg('segBand','band',S.or===0?t.bands:t.bandsV);seg('segGates','gates',[t.none,'1','2','3','4']);seg('segTh','th',TH.map(String));seg('segOr','or',t.or);
+ seg('pcFill','fill',t.fill);seg('pcTh','th',TH.map(String));
+ $('fills').innerHTML=t.fill.map((n,i)=>`<button type="button" data-k="fill" data-v="${i}"><i style="background-image:url(${coreURL[i]})"></i><span>${n}<small>${t.fillS[i]}</small></span></button>`).join('');
+ $('types').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-type="${k}"><svg viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ICON[k]}</svg><span>${t.types[k]}</span></button>`).join('');
+ $('tgBtns').innerHTML=TG.map((n,i)=>`<button class="btn tgm" type="button" data-tg="${i}">${TGI}${n[1]}</button>`).join('')}
+let lastOr=-1;
+function syncUI(){
+ const t=T[L],c=calc(),C=t.c,m=' '+t.m;
+ if(S.or!==lastOr){lastOr=S.or;if(S.or===1&&S.band>1)S.band=1;buildSegs()}
+ ['L','W','H','A'].forEach(k=>$(k).value=S[k]);
+ $('vL').textContent=fmt(S.L)+m;$('vW').textContent=fmt(S.W)+m;$('vH').textContent=f1(S.H)+m;$('vA').textContent=S.A+'°';
+ $('dimcap').textContent=`${S.L} × ${S.W} × ${f1(S.H)}`;
+ $('wallcap').textContent='RAL '+RAL[S.wall][0];$('roofcap').textContent='RAL '+RAL[S.roof][0];
+ $('gatecap').textContent=S.gates?S.gates+(t.gates?' '+t.gates:'')+' · '+f1(c.g.w)+'×'+f1(c.g.h)+m:t.none;
+ $('panelcap').textContent=c.th+' mm · '+t.fill[S.fill];
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.k]==+b.dataset.v));
+ document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===S.type));
+ $('swBand').style.display=S.band?'':'none';$('swGate').style.display=S.gates?'':'none';
+ [['xWin','win'],['xSky','sky'],['xCold','cold'],['xDim','dim'],['xScale','scale'],['xTree','tree']].forEach(([id,k])=>$(id).checked=!!S[k]);
+ $('kWall').textContent=fmt(c.wallNet,1)+' m²';$('kRoof').textContent=fmt(c.roofNet,1)+' m²';$('kTot').textContent=fmt(c.net,1)+' m²';
+ $('kOrd').textContent=fmt(c.ord,1)+' m²';$('kPcs').textContent=fmt(c.pcs)+' '+t.pcs;$('kMass').textContent=fmt(c.mass,1)+' '+t.t_;
+ const r=(a,b,v,cls='',u=' m²')=>`<tr class="${cls}"><td>${a}</td><td>${b}</td><td>${v==null?'':(v<0?'− ':'')+fmt(Math.abs(v),v%1?2:0).replace(/,00$/,'')+u}</td></tr>`;
+ const r2=(a,b,v,cls)=>r(a,b,v,cls,' m²');
+ let h=`<tr class="h"><td colspan="3">${C.h1}</td></tr>`
+ +r2(C.long,`2 × ${f1(S.L)} × ${f1(S.H)}`,c.longA)
+ +r2(C.gab,`2 × (${f1(S.W)}×${f1(S.H)} + ${f1(S.W)}×${fmt(c.rise,2)}/2)`,c.gabA);
+ if(S.gates)h+=r2(C.gates,`${S.gates} × ${f1(c.g.w)}×${f1(c.g.h)}`,-c.gatesA);
+ h+=r2(C.door,'1,0×2,1',-c.doorA);
+ if(c.winLen)h+=r2(C.win,`2 × ${f1(c.winLen)}×1,0`,-c.winA);
+ h+=r2(C.wallNet,'',c.wallNet,'b')
+ +`<tr class="h"><td colspan="3">${C.h2}</td></tr>`
+ +r2(C.roof,`2 × ${fmt(c.slope,2)} × ${f1(c.Lr)} (${C.ovr})`,c.roofNet)
+ +r2(C.tot,'',c.net,'b')
+ +`<tr class="h"><td colspan="3">${C.h3}</td></tr>`
+ +r(C.wp,Object.entries(c.wList).sort((a,b)=>b[0]-a[0]).slice(0,4).map(([l,n])=>`${n}×${fmt(+l,2)}${m}`).join(', ')+(Object.keys(c.wList).length>4?' …':''),c.wPcs,'',' '+C.pcsU)
+ +r(C.rp,`${c.rPcs}×${fmt(c.rLen,2)}${m}`,c.rPcs,'',' '+C.pcsU)
+ +r2(C.ord,'',c.ord,'b')
+ +r(C.waste,'',(c.ord/c.net-1)*100,'',' %')
+ +`<tr class="h"><td colspan="3">${C.h4}</td></tr>`;
+ ['ridge','corner','rake','gutter','pipe','plinth','frame','joint'].forEach(k=>{if(c.fl[k]>0)h+=r(C[k],k==='pipe'?c.pipesN+' '+C.pcsU:'',c.fl[k],'',m)});
+ h+=r(C.flTot,'',c.flTot,'b',m)
+ +`<tr class="h"><td colspan="3">${C.h5}</td></tr>`
+ +r(C.mass,`${fmt(massOf(c.th,S.fill),1)} kg/m²`,c.mass,'',' '+t.t_)
+ +r(C.r,`${c.th/1000} / ${String(LAMBDA[S.fill]).replace('.',',')}`,c.R,'',' m²·K/W')
+ +r(C.span,`${c.th} mm`,SPAN[c.th],'',m);
+ $('calc').innerHTML=h;
+ $('explode').textContent=EXP?t.exp2:t.exp;
+}
+function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('rr-lang',l)}catch(e){}
+ buildSegs();syncUI();if(window.__rr)window.__rr.labels();}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+
+let rebuildQ=false;
+function change(){syncUI();if(!rebuildQ){rebuildQ=true;requestAnimationFrame(()=>{rebuildQ=false;if(window.__rr)window.__rr.build()})}}
+function onPick(e){
+ const tb=e.target.closest('[data-type]');if(tb){Object.assign(S,PRE[tb.dataset.type],{type:tb.dataset.type});change();if(window.__rr)window.__rr.view('iso');return}
+ const b=e.target.closest('button[data-k]');if(b){S[b.dataset.k]=+b.dataset.v;change()}}
+$('side').addEventListener('click',onPick);$('pcard').addEventListener('click',onPick);
+['L','W','H','A'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;change()}));
+[['xWin','win'],['xSky','sky'],['xCold','cold'],['xDim','dim'],['xScale','scale'],['xTree','tree']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S[k]=e.target.checked?1:0;change()}));
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4200)}
+function shareURL(){return location.href.split('#')[0]+'#'+hashOf()}
+async function copy(txt,ta){try{await navigator.clipboard.writeText(txt);return true}catch(e){if(!ta)return false;try{ta.focus();ta.select();return document.execCommand('copy')}catch(e2){return false}}}
+$('share').addEventListener('click',async()=>{try{history.replaceState(null,'','#'+hashOf())}catch(e){}const u=shareURL();toast(await copy(u)?T[L].copied:T[L].copyFail+u)});
+function orderText(){const t=T[L],c=calc(),x=[S.win,S.sky,S.cold].map((v,i)=>v?t.xs[i]:null).filter(Boolean),m=' '+t.m;
+ return [t.msg,'',`🏭 ${t.mT}: ${t.types[S.type]}`,`📐 ${t.mD}: ${f1(S.L)} × ${f1(S.W)}${m}, h ${f1(S.H)}${m}, ${S.A}°`,
+ `🧱 ${t.mPan}: ${c.th} mm, ${t.fill[S.fill]}, ${t.or[S.or]}`,
+ `🎨 ${t.mWall}: RAL ${RAL[S.wall][0]}${S.band?' + '+(S.or===0?t.bands:t.bandsV)[S.band]+' RAL '+RAL[S.bandC][0]:''} · ${t.mRoof}: RAL ${RAL[S.roof][0]}`,
+ `🚪 ${t.mGate}: ${S.gates}${S.gates?` × ${f1(c.g.w)}×${f1(c.g.h)}${m} · RAL ${RAL[S.gateC][0]}`:''}`,x.length?`➕ ${t.mExtra}: ${x.join(', ')}`:'',
+ `📊 ${t.mNet}: ${t.c.wallNet} ${fmt(c.wallNet,1)} m² + ${t.c.roofNet} ${fmt(c.roofNet,1)} m² = ${fmt(c.net,1)} m²`,
+ `📦 ${t.mOrd}: ${t.c.wp} ${c.wPcs} ${t.pcs} + ${t.c.rp} ${c.rPcs} ${t.pcs} (${fmt(c.rLen,2)}${m}) = ${fmt(c.ord,1)} m² · ${fmt(c.mass,1)} ${t.t_}`,
+ `📏 ${t.mFl}: ≈ ${fmt(c.flTot)}${m}`,`🔗 ${t.mLink}: ${shareURL()}`].filter(Boolean).join('\n')}
+$('order').addEventListener('click',()=>{$('ordTxt').value=orderText();$('ordM').classList.add('on')});
+$('copyTxt').addEventListener('click',async()=>{toast(await copy($('ordTxt').value,$('ordTxt'))?T[L].txtCopied2:T[L].copyNo)});
+$('tgBtns').addEventListener('click',async e=>{const b=e.target.closest('[data-tg]');if(!b)return;const ok=await copy($('ordTxt').value,$('ordTxt'));
+ const a=document.createElement('a');a.href='https://t.me/'+TG[+b.dataset.tg][0];a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast(ok?T[L].txtCopied:T[L].copyNo)});
+document.querySelectorAll('.modal').forEach(md=>md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-close]'))md.classList.remove('on')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))});
+
+/* ================= procedural textures (canvas) ================= */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cv2(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]}
+function basaltCanvas(N=512){const [c,g]=cv2(N,N),R=rng(7);g.fillStyle='#b5a064';g.fillRect(0,0,N,N);
+ for(let i=0;i<260;i++){g.fillStyle=R()<.5?'rgba(140,118,62,.10)':'rgba(214,196,138,.12)';g.beginPath();g.ellipse(R()*N,R()*N,10+R()*40,30+R()*90,(R()-.5)*.6,0,7);g.fill()}
+ const cols=['#7d6a37','#a38c50','#c8b47a','#dccb95','#695a2f','#b9a46a'];
+ for(let i=0;i<7000;i++){const x=R()*N,y=R()*N,l=6+R()*34,an=Math.PI/2+(R()-.5)*.9;g.strokeStyle=cols[(R()*cols.length)|0];g.globalAlpha=.25+R()*.45;g.lineWidth=.5+R()*1.3;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(an+.4)*l*.5+(R()-.5)*6,y+Math.sin(an)*l*.5,x+Math.cos(an)*l,y+Math.sin(an)*l);g.stroke()}
+ g.globalAlpha=1;for(let i=0;i<9000;i++){g.fillStyle=R()<.5?'rgba(0,0,0,.06)':'rgba(255,255,255,.07)';g.fillRect(R()*N,R()*N,1,1)}
+ return c}
+function epsCanvas(N=512){const [c,g]=cv2(N,N),R=rng(11);g.fillStyle='#ecebe5';g.fillRect(0,0,N,N);
+ const pts=[];for(let y=0;y<N+14;y+=12)for(let x=0;x<N+14;x+=12)pts.push([x+(R()-.5)*7+(y/12%2)*6,y+(R()-.5)*7,5.5+R()*3]);
+ pts.forEach(([x,y,r])=>{const l=238+R()*14|0;g.fillStyle=`rgb(${l},${l},${l-4})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle='rgba(120,118,105,.22)';g.lineWidth=1;g.stroke();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(x-r*.3,y-r*.3,r*.35,0,7);g.fill()});
+ for(let i=0;i<5000;i++){g.fillStyle='rgba(0,0,0,.04)';g.fillRect(R()*N,R()*N,1,1)}return c}
+// wall micro-profile: white detail map (multiplied by RAL colour) + matching bump; tile = 1 m × 1 m
+function wallDetail(vertical,bump){const N=512,[c,g]=cv2(N,N),R=rng(vertical?3:5);
+ g.fillStyle=bump?'#808080':'#ffffff';g.fillRect(0,0,N,N);
+ if(vertical){g.translate(N,0);g.rotate(Math.PI/2)}
+ for(let i=1;i<40;i++){const y=i*N/40;g.fillStyle=bump?'#6e6e6e':'rgba(0,0,0,.035)';g.fillRect(0,y,N,bump?3:2);if(bump){g.fillStyle='#909090';g.fillRect(0,y+3,N,2)}}
+ g.fillStyle=bump?'#141414':'rgba(0,0,0,.42)';g.fillRect(0,0,N,5);
+ g.fillStyle=bump?'#5a5a5a':'rgba(0,0,0,.10)';g.fillRect(0,5,N,9);
+ g.fillStyle=bump?'#b0b0b0':'rgba(0,0,0,.0)';g.fillRect(0,N-4,N,4);
+ g.setTransform(1,0,0,1,0,0);
+ if(!bump){for(let i=0;i<9000;i++){g.fillStyle=R()<.5?'rgba(0,0,0,.025)':'rgba(255,255,255,.02)';g.fillRect(R()*N,R()*N,2,2)}}
+ return c}
+function grassCanvas(){const N=512,[c,g]=cv2(N,N),R=rng(21);g.fillStyle='#9d9a6c';g.fillRect(0,0,N,N);
+ for(let i=0;i<180;i++){g.fillStyle=['rgba(122,128,70,.25)','rgba(176,160,110,.22)','rgba(110,112,60,.2)'][i%3];g.beginPath();g.ellipse(R()*N,R()*N,20+R()*60,14+R()*40,R()*3,0,7);g.fill()}
+ for(let i=0;i<14000;i++){const x=R()*N,y=R()*N;g.strokeStyle=['#7f8a4a','#b3a46e','#6c7440','#c4b682','#8e9356'][(R()*5)|0];g.globalAlpha=.5;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+(R()-.5)*3,y-2-R()*5);g.stroke()}
+ g.globalAlpha=1;return c}
+function concreteCanvas(joints){const N=512,[c,g]=cv2(N,N),R=rng(joints?31:33);g.fillStyle='#c9c7c0';g.fillRect(0,0,N,N);
+ for(let i=0;i<120;i++){g.fillStyle=R()<.5?'rgba(0,0,0,.035)':'rgba(255,255,255,.05)';g.beginPath();g.ellipse(R()*N,R()*N,20+R()*70,20+R()*70,0,0,7);g.fill()}
+ for(let i=0;i<22000;i++){g.fillStyle=R()<.5?'rgba(0,0,0,.08)':'rgba(255,255,255,.08)';g.fillRect(R()*N,R()*N,1,1)}
+ if(joints){g.fillStyle='rgba(60,60,58,.55)';g.fillRect(0,0,N,3);g.fillRect(0,0,3,N)}return c}
+function shadowCanvas(){const N=256,[c,g]=cv2(N,N);g.filter='blur(18px)';g.fillStyle='rgba(0,0,0,.6)';g.fillRect(44,44,N-88,N-88);g.filter='none';return c}
+function skyCanvas(){const [c,g]=cv2(4,512),gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#5f8fc4');gr.addColorStop(.42,'#a9c5df');gr.addColorStop(.5,'#e6ecef');gr.addColorStop(.52,'#cfc8b3');gr.addColorStop(1,'#8f8771');g.fillStyle=gr;g.fillRect(0,0,4,512);return c}
+function bgCanvas(){const [c,g]=cv2(4,512),gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#7ea7d2');gr.addColorStop(.7,'#d3e0ea');gr.addColorStop(1,'#edf0ee');g.fillStyle=gr;g.fillRect(0,0,4,512);return c}
+function gateCanvas(){const N=256,[c,g]=cv2(N,N*2);g.fillStyle='#fff';g.fillRect(0,0,N,N*2);
+ for(let i=1;i<9;i++){const y=i*N*2/9;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,y-2,N,3);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,y+1,N,6)}
+ for(let i=0;i<30;i++){g.fillStyle='rgba(0,0,0,.04)';g.fillRect(0,i*17,N,1)}return c}
+function truckCanvas(){const [c,g]=cv2(1024,256);g.fillStyle='#f5f5f3';g.fillRect(0,0,1024,256);g.fillStyle='#d01c2b';g.fillRect(0,206,1024,50);
+ g.fillStyle='#d01c2b';g.beginPath();g.moveTo(60,70);g.lineTo(110,30);g.lineTo(160,70);g.closePath();g.fill();
+ g.font='italic 700 92px Onest, Georgia, serif';g.textBaseline='middle';g.fillText('RedRoof',180,96);
+ g.font='500 34px Onest, sans-serif';g.fillStyle='#22252a';g.fillText(L==='ru'?'сэндвич-панели · профнастил · Навои':L==='en'?'sandwich panels · profiled sheets · Navoi':'sendvich panellar · profnastil · Navoiy',62,166);
+ return c}
+function coldCanvas(){const [c,g]=cv2(256,192);g.fillStyle='#e9ebec';g.fillRect(0,0,256,192);[[72,96],[184,96]].forEach(([x,y])=>{g.fillStyle='#2a2e32';g.beginPath();g.arc(x,y,48,0,7);g.fill();g.strokeStyle='#8c9298';g.lineWidth=2.5;for(let r=10;r<48;r+=7){g.beginPath();g.arc(x,y,r,0,7);g.stroke()}g.beginPath();g.moveTo(x-48,y);g.lineTo(x+48,y);g.moveTo(x,y-48);g.lineTo(x,y+48);g.stroke()});return c}
+coreURL=[basaltCanvas(160).toDataURL('image/jpeg',.8),epsCanvas(160).toDataURL('image/jpeg',.8)];
+
+setLang(L);
+
+/* ================= 3D ================= */
+if(!window.THREE||!THREE.OrbitControls){$('load').textContent=T[L].nolib}else{
+const cvEl=$('cv'),stage=$('stage');
+const R3=new THREE.WebGLRenderer({canvas:cvEl,antialias:true,preserveDrawingBuffer:true});
+R3.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=1.0;
+R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;R3.physicallyCorrectLights=false;
+const scene=new THREE.Scene();
+const ANI=R3.capabilities.getMaxAnisotropy();
+function tx(canvas,srgb=true,rep=true){const t=new THREE.CanvasTexture(canvas);if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=ANI;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping}return t}
+scene.background=tx(bgCanvas(),true,false);
+scene.fog=new THREE.Fog(0xdfe7ec,200,600);
+// image-based light from a sky dome so painted steel and glass reflect naturally
+{const es=new THREE.Scene();const sk=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({map:tx(skyCanvas(),true,false),side:THREE.BackSide}));es.add(sk);
+ const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(3,16,8),new THREE.MeshBasicMaterial({color:0xfff6e0}));sunDisc.position.set(25,30,20);es.add(sunDisc);
+ const pm=new THREE.PMREMGenerator(R3);scene.environment=pm.fromScene(es,.02).texture;pm.dispose()}
+const cam=new THREE.PerspectiveCamera(36,1,.1,2000);
+const ctl=new THREE.OrbitControls(cam,cvEl);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=1.2;ctl.maxDistance=450;
+const hemi=new THREE.HemisphereLight(0xdde8f2,0x8a8270,.42);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff2df,2.3);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<760?2048:4096,innerWidth<760?2048:4096);sun.shadow.bias=-.00025;sun.shadow.normalBias=.025;scene.add(sun,sun.target);
+
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const shadeHex=(hex,k)=>{const c=new THREE.Color(hex);const o={};c.getHSL(o);c.setHSL(o.h,o.s,Math.max(0,Math.min(1,o.l+k)));return '#'+c.getHexString()};
+// shared textures (created once)
+const TX={wallH:tx(wallDetail(false,false)),wallV:tx(wallDetail(true,false)),bumpH:tx(wallDetail(false,true),false),bumpV:tx(wallDetail(true,true),false),
+ basalt:tx(basaltCanvas()),eps:tx(epsCanvas()),grass:tx(grassCanvas()),conc:tx(concreteCanvas(true)),conc2:tx(concreteCanvas(false)),shadow:tx(shadowCanvas(),true,false),gate:tx(gateCanvas()),cold:tx(coldCanvas(),true,false)};
+TX.grass.repeat.set(1400/4,1400/4);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshStandardMaterial({map:TX.grass,roughness:1,metalness:0,envMapIntensity:.4}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const disp=[];const track=o=>{disp.push(o);return o};
+function rep(base,u,v,ox=0,oy=0){const t=track(base.clone());t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(u,v);t.offset.set(ox,oy);return t}
+const M=o=>track(new THREE.MeshStandardMaterial(Object.assign({roughness:.5,metalness:0,envMapIntensity:.6},o)));
+const paint=(hex,o)=>M(Object.assign({color:lin(hex),roughness:.42,metalness:.05,envMapIntensity:.7},o));
+function steelPanel(hex,u,v,vert){return M({color:lin(hex),map:rep(vert?TX.wallV:TX.wallH,u,v),bumpMap:rep(vert?TX.bumpV:TX.bumpH,u,v),bumpScale:.035,roughness:.46,metalness:.05,envMapIntensity:.65})}
+function coreMat(f,u,v){const tile=f===0?.25:.15;return M({map:rep(f===0?TX.basalt:TX.eps,u/tile,v/tile),roughness:.95,envMapIntensity:.25})}
+let G=null;
+function add(mesh,cast=true,recv=true,parent){mesh.castShadow=cast;mesh.receiveShadow=recv;(parent||G).add(mesh);return mesh}
+function box(w,h,d,m,x,y,z,cast=true,parent){const me=new THREE.Mesh(track(new THREE.BoxGeometry(w,h,d)),m);me.position.set(x,y,z);return add(me,cast,true,parent)}
+function cyl(r1,r2,h,m,x,y,z,seg=16,parent){const me=new THREE.Mesh(track(new THREE.CylinderGeometry(r1,r2,h,seg)),m);me.position.set(x,y,z);return add(me,true,true,parent)}
+// trapezoid profile sheet: 5 ribs per metre, 40 mm high; across=width (→ world z), extruded along len (→ local x)
+function ribGeo(width,len){const s=new THREE.Shape(),p=.2,hgt=.04;let x=-width/2;s.moveTo(x,-.003);s.lineTo(x,0);
+ while(x<width/2-EPS){const e=Math.min(width/2,x+p);const q=[[.055,0],[.078,hgt],[.122,hgt],[.145,0],[.2,0]];for(const [dx,dy] of q){const xx=Math.min(e,x+dx);s.lineTo(xx,dy)}x=e}
+ s.lineTo(width/2,-.003);s.lineTo(-width/2,-.003);
+ const g=new THREE.ExtrudeGeometry(s,{depth:len,bevelEnabled:false,steps:1,curveSegments:1});g.rotateY(-Math.PI/2);g.translate(len/2,0,0);return track(g)}
+
+/* ---------- panel showroom ---------- */
+let show=null,showParts=null,expK=0;
+function makeSample(kind,parent,x){
+ const g=new THREE.Group();g.position.set(x,0,0);parent.add(g);
+ const t=TH[S.th]/1000,len=1.3,wid=1.0,hexTop=kind==='roof'?RAL[S.roof][1]:RAL[S.wall][1];
+ const bot=box(len,.006,wid,paint('#D7D5CB',{roughness:.5}),0,.003,0,true,g);
+ const core=new THREE.Mesh(track(new THREE.BoxGeometry(len,t,wid)),[coreMat(S.fill,wid,t),coreMat(S.fill,wid,t),paint('#e5e3dc'),paint('#e5e3dc'),coreMat(S.fill,len,t),coreMat(S.fill,len,t)]);
+ core.position.set(0,.006+t/2,0);add(core,true,true,g);
+ let top;
+ if(kind==='roof'){top=new THREE.Mesh(ribGeo(wid,len),paint(hexTop,{roughness:.4}));top.position.set(0,.006+t+.003,0);add(top,true,true,g)}
+ else{top=box(len,.006,wid,steelPanel(hexTop,len,wid*1,false),0,.006+t+.003,0,true,g);
+  // tongue & groove joint
+  const tg=box(len,t*.32,.022,coreMat(S.fill,len,t*.32),0,.006+t/2,wid/2+.011,true,g);core.userData.tongue=tg;
+  box(len,.004,.03,paint(shadeHex(hexTop,-.05)),0,.006+t+.004,wid/2+.012,true,top.parent).userData.ride=top;}
+ g.userData={top,bot,core,t,kind,base:{top:top.position.y,bot:bot.position.y}};
+ return g}
+function buildShow(){
+ if(show){scene.remove(show)}
+ show=new THREE.Group();const c=calc();
+ const sx=S.W/2+6.5,sz=S.L/2+7.5;show.position.set(sx,0,sz);show.rotation.y=-.62;
+ const stand=paint('#2b2f34',{roughness:.6});box(3.5,.32,2.2,stand,0,.16,0,true,show);
+ box(3.6,.02,2.3,paint('#d01c2b',{roughness:.5}),0,.33,0,false,show);
+ const pivot=new THREE.Group();pivot.position.y=.34;pivot.rotation.x=.0;show.add(pivot);
+ const w=makeSample('wall',pivot,-.85),r=makeSample('roof',pivot,.85);
+ // small legs that tilt samples toward viewer
+ [w,r].forEach(s=>{s.rotation.x=.32;s.position.y=.18;s.position.z=-.05;box(.08,.06,.08,stand,0,-.03,.42,true,s);box(.08,.34,.08,stand,0,-.17,-.42,true,s)});
+ showParts=[w,r];scene.add(show);
+ show.traverse(o=>{o.userData.isShow=true});
+}
+
+/* ---------- building ---------- */
+let treesG=null,treeKey='';
+function buildTrees(){const key=S.L+'x'+S.W;if(treesG&&treeKey===key){treesG.visible=!!S.tree;return}treeKey=key;
+ if(treesG){scene.remove(treesG);treesG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+ treesG=new THREE.Group();const R=rng(99),trunk=new THREE.MeshStandardMaterial({color:lin('#5b4632'),roughness:.9});
+ const leaf=['#5d7a3a','#6f8a44','#4f6b33','#7c9450'].map(h=>new THREE.MeshStandardMaterial({color:lin(h),roughness:.85,flatShading:true}));
+ const ex=S.W/2+16,ez=S.L/2+22;let n=0;
+ for(let i=0;i<40&&n<18;i++){const side=i%4,u=R()*2-1;let x,z;if(side===0){x=-ex-R()*18;z=u*ez*1.2}else if(side===1){x=ex+6+R()*20;z=u*ez*1.1-8}else if(side===2){z=-ez-R()*18;x=u*ex*1.3}else{z=ez+14+R()*20;x=-ex*.3-R()*ex}
+  if(Math.abs(x)<S.W/2+10&&Math.abs(z)<S.L/2+20)continue;
+  const h=4+R()*4,g=new THREE.Group();g.position.set(x,0,z);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,h*.45,7),trunk);tr.position.y=h*.22;tr.castShadow=true;g.add(tr);
+  for(let k=0;k<3;k++){const cr=new THREE.Mesh(new THREE.IcosahedronGeometry(h*.26*(1-k*.18),1),leaf[(R()*4)|0]);cr.position.set((R()-.5)*h*.15,h*.55+k*h*.17,(R()-.5)*h*.15);cr.scale.y=.9;cr.castShadow=true;g.add(cr)}
+  treesG.add(g);n++}
+ treesG.visible=!!S.tree;scene.add(treesG)}
+
+let tagPts=[];
+function build(){
+ if(G){scene.remove(G);disp.forEach(d=>d.dispose&&d.dispose());disp.length=0}
+ G=new THREE.Group();scene.add(G);
+ const c=calc(),t=c.t,W=S.W,Lb=S.L,H=S.H,a=c.a,rise=c.rise,B=.3; // B = plinth height
+ const vert=S.or===1,wallHex=RAL[S.wall][1],roofHex=RAL[S.roof][1],bandHex=RAL[S.bandC][1];
+ const flash=paint(roofHex,{roughness:.4}),wallTrim=paint(shadeHex(wallHex,-.03),{roughness:.45});
+ const concM=M({map:rep(TX.conc2,(W+.2)/3,1),roughness:.95});
+ // ground works
+ box(W+.12,B,Lb+.12,concM,0,B/2,0,false);
+ box(W+2.4,.06,Lb+2.4,M({map:rep(TX.conc2,(W+2.4)/4,(Lb+2.4)/4),roughness:.95}),0,.03,0,false);
+ const apronW=W+18,apronL=Lb+34;const ap=box(apronW,.04,apronL,M({map:rep(TX.conc,apronW/6,apronL/6),roughness:.92}),0,.02,6,false);ap.castShadow=false;
+ const sh=new THREE.Mesh(track(new THREE.PlaneGeometry(W+4,Lb+4)),track(new THREE.MeshBasicMaterial({map:TX.shadow,transparent:true,depthWrite:false,opacity:.75})));sh.rotation.x=-Math.PI/2;sh.position.y=.065;G.add(sh);
+ // long walls
+ const lw=steelPanel(wallHex,Lb/1,H/1,vert),edge=paint(shadeHex(wallHex,-.06));
+ [-1,1].forEach(s=>{const m=new THREE.Mesh(track(new THREE.BoxGeometry(t,H,Lb)),[lw,lw,edge,edge,edge,edge]);m.position.set(s*(W/2-t/2),B+H/2,0);add(m)});
+ // gable walls (UV = metres)
+ const gs=new THREE.Shape();gs.moveTo(-W/2,0);gs.lineTo(W/2,0);gs.lineTo(W/2,H);gs.lineTo(0,H+rise);gs.lineTo(-W/2,H);gs.lineTo(-W/2,0);
+ const gwM=steelPanel(wallHex,1,1,vert);
+ [-1,1].forEach(s=>{const geo=track(new THREE.ExtrudeGeometry(gs,{depth:t,bevelEnabled:false}));const m=new THREE.Mesh(geo,[gwM,edge]);m.position.set(0,B,s>0?Lb/2-t:-Lb/2);add(m)});
+ // decorative bands = whole panel rows/columns in a second colour
+ if(S.band){const off=.004;
+  if(!vert){const rows=[];if(S.band===1||S.band===3)rows.push([0,Math.min(1,H/4)]);if(S.band===2||S.band===3)rows.push([Math.floor(H-EPS)===H-1?H-1:Math.floor(H-EPS),H]);
+   rows.forEach(([y0,y1])=>{const hb=y1-y0;const bm=steelPanel(bandHex,Lb,hb,false),bg=steelPanel(bandHex,W,hb,false);
+    [-1,1].forEach(s=>{box(off,hb,Lb,bm,s*(W/2+off/2),B+y0+hb/2,0,false);box(W,hb,off,bg,0,B+y0+hb/2,s*(Lb/2+off/2),false)})})}
+  else{const cw=2;[-1,1].forEach(sx=>[-1,1].forEach(sz=>{box(off,H,cw,steelPanel(bandHex,cw,H,true),sx*(W/2+off/2),B+H/2,sz*(Lb/2-cw/2),false);box(cw,H,off,steelPanel(bandHex,cw,H,true),sx*(W/2-cw/2),B+H/2,sz*(Lb/2+off/2),false)}))}}
+ // butt-joint cover strips every 12 m (horizontal panels)
+ if(!vert){const n=Math.ceil(Lb/PMAX-EPS);for(let i=1;i<n;i++){const z=-Lb/2+i*Lb/n;[-1,1].forEach(s=>box(.012,H,.14,wallTrim,s*(W/2+.008),B+H/2,z,false))}}
+ // base flashing (drip) and corner trims
+ [-1,1].forEach(s=>{box(.06,.05,Lb+.12,wallTrim,s*(W/2+.03),B+.01,0,false);box(W+.12,.05,.06,wallTrim,0,B+.01,s*(Lb/2+.03),false)});
+ [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(([sx,sz])=>{box(.16,H,.012,flash,sx*(W/2-.06),B+H/2,sz*(Lb/2+.008));box(.012,H,.16,flash,sx*(W/2+.008),B+H/2,sz*(Lb/2-.06))});
+ // roof: ribbed outer sheet + visible core edge + liner
+ const roofTop=paint(roofHex,{roughness:.38,envMapIntensity:.85}),liner=paint('#D7D5CB');
+ const yC=B+H+(W/2-c.hw/2)*Math.tan(a)+t/Math.cos(a);
+ const screwGeo=track(new THREE.CylinderGeometry(.009,.009,.012,6)),screwM=paint(roofHex,{roughness:.35});
+ [-1,1].forEach(s=>{const grp=new THREE.Group();grp.position.set(s*c.hw/2,yC,0);grp.rotation.z=-s*a;G.add(grp);
+  add(new THREE.Mesh(ribGeo(c.Lr,c.slope),roofTop),true,true,grp);
+  const core=new THREE.Mesh(track(new THREE.BoxGeometry(c.slope,t-.003,c.Lr)),[coreMat(S.fill,c.Lr,t),coreMat(S.fill,c.Lr,t),liner,liner,coreMat(S.fill,c.slope,t),coreMat(S.fill,c.slope,t)]);
+  core.position.y=-(t-.003)/2-.003;add(core,true,true,grp);
+  box(c.slope,.006,c.Lr,liner,0,-t,0,false,grp);
+  // rake trims on both gables
+  [-1,1].forEach(e=>box(c.slope+.04,t+.13,.014,flash,0,-t/2+.035,e*(c.Lr/2+.008),true,grp));
+  // fasteners on crests (one per panel lap, every 1.5 m along the slope)
+  const nz=Math.ceil(c.Lr/PW-EPS),nx=Math.max(2,Math.ceil(c.slope/1.5));const im=new THREE.InstancedMesh(screwGeo,screwM,nz*nx);const d=new THREE.Object3D();let k=0;
+  for(let i=0;i<nz;i++)for(let j=0;j<nx;j++){d.position.set(-c.slope/2+(j+.5)*c.slope/nx,.046,-c.Lr/2+i*PW+.1);d.updateMatrix();im.setMatrixAt(k++,d.matrix)}
+  im.castShadow=false;grp.add(im);
+  // ridge cap leaf
+  const rc=box(.32,.006,c.Lr+.02,flash,-s*(c.slope/2-.13),.052,0,true,grp);rc.rotation.z=-s*.06;
+ });
+ const ridgeY=B+H+rise+t/Math.cos(a);
+ box(.07,.07,c.Lr+.02,flash,0,ridgeY+.06,0);
+ // gutters + downpipes
+ const eaveY=yC-(c.hw/2)*Math.tan(a)-t/Math.cos(a)*.5-.06;
+ const gutGeo=track(new THREE.CylinderGeometry(.08,.08,c.Lr,18,1,true,0,Math.PI));gutGeo.rotateX(Math.PI/2);gutGeo.rotateZ(-Math.PI/2);
+ [-1,1].forEach(s=>{const gm=new THREE.Mesh(gutGeo,paint(roofHex,{side:THREE.DoubleSide,roughness:.4}));gm.position.set(s*(c.hw+.05),eaveY,0);add(gm);
+  const np=c.pipesN/2;for(let i=0;i<np;i++){const z=-Lb/2+.4+i*(Lb-.8)/(np-1);const ph=eaveY-B-.25;
+   cyl(.05,.05,ph,flash,s*(W/2+.12),B+.25+ph/2,z,12);const el=cyl(.05,.05,.32,flash,s*(W/2+.22),eaveY-.12,z,12);el.rotation.z=s*.9;
+   const out=cyl(.05,.05,.3,flash,s*(W/2+.22),B+.22,z,12);out.rotation.z=s*-.9;}});
+ // gates (sectional) with frames on the front gable
+ const g=c.g,gx=[];
+ if(S.gates){const gm=M({color:lin(RAL[S.gateC][1]),map:rep(TX.gate,1,1),roughness:.45,envMapIntensity:.6}),glass=M({color:lin('#26333d'),metalness:.8,roughness:.08,envMapIntensity:1.2});
+  const step=W/(S.gates+1);
+  for(let i=1;i<=S.gates;i++){const x=-W/2+step*i;gx.push(x);
+   box(g.w,g.h,.05,gm,x,B+g.h/2,Lb/2+.03);
+   for(let k=0;k<4;k++)box(g.w*.17,g.h*.07,.012,glass,x-g.w*.33+k*g.w*.22,B+g.h*.62,Lb/2+.058,false);
+   box(g.w+.24,.12,.05,flash,x,B+g.h+.06,Lb/2+.04);[-1,1].forEach(e=>box(.12,g.h,.05,flash,x+e*(g.w/2+.06),B+g.h/2,Lb/2+.04));
+   box(g.w+.6,.05,.9,flash,x,B+g.h+.55,Lb/2+.45);
+   box(.25,.12,.12,paint('#2b2f34'),x,B+g.h+.35,Lb/2+.08);}}
+ // personnel door with canopy and handle
+ const dx=S.gates?Math.min(W/2-1.3,gx[gx.length-1]+g.w/2+1.5):0;
+ box(1,2.1,.05,paint(shadeHex(RAL[S.gateC][1],-.03)),dx,B+1.05,Lb/2+.03);box(1.16,2.18,.04,flash,dx,B+1.09,Lb/2+.02);
+ box(.14,.03,.04,paint('#9aa0a6',{metalness:.8,roughness:.3}),dx+.32,B+1.05,Lb/2+.08,false);box(1.6,.05,.8,flash,dx,B+2.55,Lb/2+.4);
+ // ribbon windows: aluminium frame, mullions every 1.5 m, glass
+ if(c.winLen){const alu=paint('#c7cacc',{metalness:.6,roughness:.35}),glass=M({color:lin('#2c3b47'),metalness:.85,roughness:.06,envMapIntensity:1.3});
+  [-1,1].forEach(s=>{const x=s*(W/2+.02),y=B+H-1.7;box(.04,1,c.winLen,glass,x,y,0,false);
+   box(.07,.07,c.winLen+.07,alu,x+s*.01,y+.535,0,false);box(.09,.06,c.winLen+.1,alu,x+s*.02,y-.53,0,false);
+   const n=Math.round(c.winLen/1.5);for(let i=0;i<=n;i++)box(.07,1,.05,alu,x+s*.01,y,-c.winLen/2+i*c.winLen/n,false)})}
+ // skylights
+ if(S.sky){const sm=track(new THREE.MeshStandardMaterial({color:0xf2f5f7,roughness:.25,transparent:true,opacity:.82,envMapIntensity:.9}));const n=Math.max(2,Math.floor(Lb/12));
+  [-1,1].forEach(s=>{for(let i=0;i<n;i++){const z=-Lb/2+(i+.5)*Lb/n;const grp=new THREE.Group();grp.position.set(s*c.hw*.45,B+H+(W/2-c.hw*.45)*Math.tan(a)+t/Math.cos(a)+.05,z);grp.rotation.z=-s*a;G.add(grp);box(c.slope*.45,.05,2,sm,0,0,0,false,grp);box(c.slope*.45+.06,.06,2.06,flash,0,-.02,0,false,grp)}})}
+ // refrigeration condensers
+ if(S.cold){const cm=paint('#e9ebec'),cf=M({map:TX.cold,roughness:.5}),br=paint('#7c8288',{metalness:.5});const n=Math.max(2,Math.min(5,Math.round(Lb/10)));
+  for(let i=0;i<n;i++){const z=-Lb/2+(i+.5)*Lb/n;const m=new THREE.Mesh(track(new THREE.BoxGeometry(.7,1.1,1.6)),[cf,cm,cm,cm,cm,cm]);m.position.set(W/2+.55,B+H*.5,z);add(m);box(.5,.05,1.4,br,W/2+.3,B+H*.5-.58,z);
+   cyl(.025,.025,H*.5-.3,br,W/2+.15,B+H*.25,z+.6,8)}}
+ // scale: worker in hard hat + branded truck
+ if(S.scale){const px=dx+1.4,pz=Lb/2+1.6;const pants=paint('#2c3138',{roughness:.8}),jack=paint('#d01c2b',{roughness:.7}),skin=paint('#c49a7c',{roughness:.7});
+  [-.1,.1].forEach(o=>cyl(.07,.08,.85,pants,px+o,.425,pz,10));cyl(.17,.15,.62,jack,px,1.16,pz,12);
+  [-.22,.22].forEach(o=>{const arm=cyl(.05,.05,.6,jack,px+o,1.12,pz,8);arm.rotation.z=o>0?-.12:.12});
+  const head=new THREE.Mesh(track(new THREE.SphereGeometry(.115,16,12)),skin);head.position.set(px,1.6,pz);add(head);
+  const hat=new THREE.Mesh(track(new THREE.SphereGeometry(.13,16,8,0,Math.PI*2,0,Math.PI/2)),paint('#f2f2f2',{roughness:.35}));hat.position.set(px,1.64,pz);add(hat);
+  const tk=tx(truckCanvas(),true,false);track(tk);const tw=paint('#f5f5f3'),tm=M({map:tk,roughness:.4,envMapIntensity:.6}),tr0=-W/2-6.5,tz=Lb/2+8;
+  const trailer=new THREE.Mesh(track(new THREE.BoxGeometry(2.5,2.8,13.6)),[tm,tm,tw,tw,tw,tw]);trailer.position.set(tr0,1.25+1.4,tz-4.2);add(trailer);
+  box(2.3,.25,13.4,paint('#2b2e33'),tr0,1.1,tz-4.2);
+  const cabM=paint('#c41422',{roughness:.3,envMapIntensity:1}),gl=M({color:lin('#1f2a33'),metalness:.85,roughness:.05,envMapIntensity:1.3});
+  box(2.5,2.6,2.3,cabM,tr0,.75+1.3,tz+4);box(2.5,.6,.7,cabM,tr0,1.05,tz+5.45);box(2.3,1,.04,gl,tr0,2.55,tz+5.16,false);
+  [-1,1].forEach(s=>box(.04,.8,1,gl,tr0+s*1.255,2.5,tz+4.2,false));box(2.45,.35,.12,paint('#3a3e44',{metalness:.6}),tr0,.85,tz+5.85);
+  const wh=paint('#1b1c1e',{roughness:.9}),rim=paint('#b8bcc0',{metalness:.8,roughness:.3});
+  [-9.4,-8.2,-1.5,3.6,5].forEach(z=>[-1,1].forEach(s=>{const w1=cyl(.5,.5,.36,wh,tr0+s*1.05,.5,tz+z,20);w1.rotation.z=Math.PI/2;const r1=cyl(.28,.28,.38,rim,tr0+s*1.06,.5,tz+z,14);r1.rotation.z=Math.PI/2}))}
+ // fog & shadows fit the building size
+ const D=Math.max(W,Lb);scene.fog.near=D*2.2+140;scene.fog.far=D*6+500;
+ const ext=D*.75+26;Object.assign(sun.shadow.camera,{left:-ext,right:ext,top:ext,bottom:-ext,near:1,far:ext*6});sun.shadow.camera.updateProjectionMatrix();
+ buildShow();buildTrees();setSun();
+ tagPts=[{p:new THREE.Vector3(0,.5,Lb/2+3),t:()=>fmt(S.W)+' '+T[L].m,k:'d'},{p:new THREE.Vector3(W/2+3,.5,0),t:()=>fmt(S.L)+' '+T[L].m,k:'d'},{p:new THREE.Vector3(-W/2-.7,B+H/2,Lb/2+.7),t:()=>'h '+f1(H)+' '+T[L].m,k:'d'},
+  {p:()=>show.localToWorld(new THREE.Vector3(0,1.25,0)),t:()=>T[L].sample,k:'s'},
+  {p:()=>layerPt(0,'top'),t:()=>lay('top',RAL[S.wall][0]),k:'l'},{p:()=>layerPt(0,'core'),t:()=>lay('core'),k:'l'},{p:()=>layerPt(0,'bot'),t:()=>lay('bot'),k:'l'},{p:()=>layerPt(0,'lock'),t:()=>lay('lock'),k:'l'},
+  {p:()=>layerPt(1,'top'),t:()=>lay('roof',RAL[S.roof][0]),k:'l'}];
+ labels();
+ if(!build.done){build.done=1;view(VIEW,true);$('load').style.display='none'}
+ if(location.hash.startsWith('#c-')){try{history.replaceState(null,'','#'+hashOf())}catch(e){}}
+}
+function lay(k,ral){const t=T[L].lay;if(k==='core'){const c=calc();return `<b>${t.core[0]}: ${T[L].fill[S.fill]}</b>${c.th} mm · λ ${String(LAMBDA[S.fill]).replace('.',L==='en'?'.':',')} · R ${fmt(c.R,2)}`}
+ return `<b>${t[k][0]}</b>${t[k][1]}${ral?' · RAL '+ral:''}`}
+function layerPt(i,k){const s=showParts&&showParts[i];if(!s)return new THREE.Vector3();const u=s.userData,len=1.3;
+ const y={top:u.top.position.y+.03,core:u.core.position.y,bot:u.bot.position.y,lock:u.core.position.y}[k];
+ const z={lock:.52}[k]||(k==='top'?-.25:.5);const x=k==='lock'?len/2-.2:(i===0?-len/2:len/2);return s.localToWorld(new THREE.Vector3(x,y,z))}
+const tagBox=$('tags');let tagEls=[];
+function labels(){tagBox.innerHTML=tagPts.map(p=>`<div class="tag ${p.k}"></div>`).join('');tagEls=[...tagBox.children];tagEls.forEach((e,i)=>{e.innerHTML=tagPts[i].t();if(tagPts[i].k==='s')e.addEventListener('click',()=>view('panel'))})}
+function setSun(){const h=+$('sun').value;$('vSun').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+ const az=(h-13)/6*Math.PI*.55,el=Math.max(.14,Math.sin(Math.PI*(h-6)/13))*1.0,r=Math.max(S.W,S.L)*1.5+70;
+ sun.position.set(Math.sin(az)*Math.cos(el)*r,Math.sin(el)*r,Math.cos(az)*Math.cos(el)*r);sun.target.position.set(0,0,0);
+ const warm=1-Math.sin(Math.PI*(h-6)/13);sun.color.setHSL(.09,.25+.55*warm,.62+.3*(1-warm));sun.intensity=1.6+.9*(1-warm);hemi.intensity=.3+.15*(1-warm)}
+$('sun').addEventListener('input',setSun);
+
+let goal=null,spin=false;
+function view(v,instant){VIEW=v;const c=calc(),d=Math.max(S.L,S.W)*1.3+20,tg=new THREE.Vector3(0,c.ridge*.38,0);let p,t=tg;
+ if(v==='panel'&&show){show.updateMatrixWorld(true);t=show.localToWorld(new THREE.Vector3(0,.55,0));p=show.localToWorld(new THREE.Vector3(.35,1.75,3.1))}
+ else{const pos={iso:[d*.74,d*.4,d*.84],front:[0,S.H*.75,d*1.02],side:[d*1.02,S.H*.75,0],top:[.01,d*1.3,.01]}[v]||[d*.74,d*.4,d*.84];p=new THREE.Vector3(...pos)}
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+ $('pcard').classList.toggle('on',v==='panel');
+ if(instant){cam.position.copy(p);ctl.target.copy(t);ctl.update();goal=null}else goal={p,t}}
+document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)view(b.dataset.view)});
+$('toPanel').addEventListener('click',()=>view('panel'));$('pcBack').addEventListener('click',()=>view('iso'));
+$('explode').addEventListener('click',()=>{EXP=EXP?0:1;syncUI()});
+$('spin').addEventListener('click',()=>{spin=!spin;ctl.autoRotate=spin;ctl.autoRotateSpeed=1.1;$('spin').setAttribute('aria-pressed',spin)});
+ctl.addEventListener('start',()=>{goal=null});
+// click on the showroom opens the panel view
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let downXY=null;
+cvEl.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY]});
+cvEl.addEventListener('pointerup',e=>{if(!downXY||Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>5||!show)return;const r=cvEl.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);if(ray.intersectObject(show,true).length&&VIEW!=='panel')view('panel')});
+$('snap').addEventListener('click',()=>{R3.render(scene,cam);const u=cvEl.toDataURL('image/png');$('snapImg').src=u;$('dl').href=u;$('snapM').classList.add('on')});
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R3.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const v3=new THREE.Vector3();
+function loop(ms){requestAnimationFrame(loop);
+ if(goal){cam.position.lerp(goal.p,.085);ctl.target.lerp(goal.t,.085);if(cam.position.distanceTo(goal.p)<.05)goal=null}
+ ctl.update();
+ expK+=((EXP?1:0)-expK)*.12;
+ if(showParts)showParts.forEach(s=>{const u=s.userData;u.top.position.y=u.base.top+expK*.16;u.bot.position.y=u.base.bot-expK*.12;s.children.forEach(ch=>{if(ch.userData.ride)ch.position.y=u.top.position.y+.001})});
+ R3.render(scene,cam);
+ const w=stage.clientWidth,h=stage.clientHeight,pv=VIEW==='panel';
+ tagEls.forEach((el,i)=>{const tp=tagPts[i];const want=tp.k==='d'?(S.dim&&!pv):tp.k==='l'?pv:!pv;if(!want){el.style.display='none';return}
+  v3.copy(typeof tp.p==='function'?tp.p():tp.p).project(cam);const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;el.style.display=vis?'':'none';
+  if(vis){const X=(v3.x+1)/2*w,Y=(1-v3.y)/2*h;el.style.transform=tp.k==='l'?`translate(${X+10}px,${Y}px) translate(0,-50%)`:`translate(${X}px,${Y}px) translate(-50%,-50%)`}});
+}
+window.__rr={build,view,labels};
+build();requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
