@@ -109,7 +109,8 @@ p{margin:0}
 <main>
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero>video{opacity:0;transition:opacity .8s}.hero>video.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,18,.82) 0%,rgba(14,15,18,.55) 45%,rgba(14,15,18,.05) 100%),linear-gradient(0deg,rgba(14,15,18,.6),transparent 45%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-top:96px;padding-bottom:40px}
 .hero h1{font-size:clamp(38px,6vw,72px);max-width:13ch;line-height:1.02}
@@ -124,7 +125,8 @@ p{margin:0}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero::after{background:linear-gradient(0deg,rgba(14,15,18,.9) 10%,rgba(14,15,18,.45))}}
 </style>
 <section class="hero" id="bosh">
- <img src="img/hero.webp" alt="Red Roof sendvich panel zavodi binosi, Navoiy" width="1600" height="910" fetchpriority="high">
+ <img src="img/hero.webp" alt="Red Roof sendvich panel zavodi binosi, Navoiy" width="1920" height="1080" fetchpriority="high">
+ <video id="hv" muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-hidden="true" data-hd="img/hero.mp4" data-sd="img/hero-720.mp4"></video>
  <div class="wrap">
   <h1 data-i="h1">Sendvich panellar va profnastil — <b>ishlab chiqaruvchidan</b></h1>
   <p class="lead" data-i="hlead">Navoiy viloyatidagi 3 ta zavodimizda devor va tom sendvich panellari hamda profnastil ishlab chiqaramiz. Vositachilarsiz zavod narxi, barqaror sifat va O'zbekistonning 12 viloyatiga yetkazib berish.</p>
@@ -706,6 +708,12 @@ document.getElementById('form').addEventListener('submit',e=>{
  const done=ok=>{if(ok){m.textContent=t._sent;m.classList.add('on')}else{m.textContent=t._nocopy+'\n\n'+lines;m.style.whiteSpace='pre-wrap';m.classList.remove('on')}};
  (navigator.clipboard?navigator.clipboard.writeText(lines).then(()=>true,()=>false):Promise.resolve(false)).then(done);
 });
+{const v=document.getElementById('hv');
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,slow=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+ if(v&&!calm&&!slow){v.src=innerWidth*(devicePixelRatio||1)>1400?v.dataset.hd:v.dataset.sd;
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+  const p=v.play();if(p&&p.catch)p.catch(()=>{});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()})).observe(v)}}
 let start='uz';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('rr-lang')||'uz'}catch(e){}
 setLang(T[start]?start:'uz');
 }
