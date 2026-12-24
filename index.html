@@ -108,34 +108,79 @@ p{margin:0}
 
 <main>
 <style>
-.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-.hero>video{opacity:0;transition:opacity .8s}.hero>video.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,18,.82) 0%,rgba(14,15,18,.55) 45%,rgba(14,15,18,.05) 100%),linear-gradient(0deg,rgba(14,15,18,.6),transparent 45%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-top:96px;padding-bottom:40px}
-.hero h1{font-size:clamp(38px,6vw,72px);max-width:13ch;line-height:1.02}
-.hero h1 b{font-weight:600;color:#ff5a66}
-.hero .lead{color:rgba(255,255,255,.86);font-size:clamp(17px,1.6vw,19px);max-width:52ch}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn.o{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,7vh,72px)}
-.stats div{border-top:2px solid var(--red);padding-top:14px}
-.stats b{display:block;font-size:clamp(28px,3.4vw,42px);font-weight:600;line-height:1;letter-spacing:-.02em}
-.stats span{font-size:14px;color:rgba(255,255,255,.75)}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero::after{background:linear-gradient(0deg,rgba(14,15,18,.9) 10%,rgba(14,15,18,.45))}}
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(120% 90% at 72% 40%,#2a2c31 0%,#17181b 55%,#0e0f11 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(80% 70% at 65% 45%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(80% 70% at 65% 45%,#000 30%,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.38fr);gap:clamp(16px,3vw,40px);align-items:center;padding-top:clamp(40px,6vh,72px);padding-bottom:clamp(32px,5vh,56px);max-width:1440px}
+.hero h1{font-size:clamp(34px,3.7vw,56px);max-width:14ch;line-height:1.04}
+.hero h1 b{font-weight:600;color:#ff4a55}
+.hero .lead{color:rgba(255,255,255,.78);font-size:clamp(16px,1.3vw,18px);max-width:46ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn.o{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:clamp(28px,5vh,48px)}
+.stats div{border-top:2px solid var(--red);padding-top:12px}
+.stats b{display:block;font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.stats span{font-size:14px;color:rgba(255,255,255,.66)}
+/* 3D stage */
+.hx{position:relative;height:min(82vh,780px);min-height:560px;display:flex;flex-direction:column;gap:10px;isolation:isolate}
+.hx-stage{position:relative;flex:1;min-height:0;touch-action:pan-y}
+.hx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.hx svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.hx-ln{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.1;transition:stroke .2s}.hx-ln.act{stroke:#ff4a55;stroke-width:1.6}
+.hx-dot{fill:#fff;stroke:#ff2a1c;stroke-width:2}.hx-dot.act{fill:#ff2a1c}
+#hxLabels{position:absolute;inset:0;pointer-events:none}
+.hx-lab{position:absolute;left:0;top:0;pointer-events:auto;opacity:0;visibility:hidden;max-width:min(300px,42%);text-align:left;color:#fff;font:inherit;border:0;cursor:pointer;
+ background:rgba(22,23,26,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 12px 30px -16px #000;border-radius:12px;padding:9px 12px 9px 40px;transition:box-shadow .25s,background .25s}
+.hx-lab.on{visibility:visible}
+.hx-lab i{position:absolute;left:10px;top:9px;width:20px;height:20px;border-radius:50%;background:#ff2a1c;font:600 11px/20px Onest,sans-serif;font-style:normal;text-align:center}
+.hx-lab .n{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.hx-lab .d,.hx-lab dl{display:none}
+.hx-lab.act{background:rgba(28,29,33,.92);box-shadow:inset 0 0 0 1.5px #ff4a55,0 18px 40px -18px #000}
+.hx-lab.act .d{display:block;font-size:13px;line-height:1.45;color:rgba(255,255,255,.78);margin-top:4px}
+.hx-lab.act dl{display:grid;gap:3px;margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}
+.hx-lab dl div{display:flex;justify-content:space-between;gap:14px;font-size:12.5px}.hx-lab dt{color:rgba(255,255,255,.55)}.hx-lab dd{margin:0;font-weight:600;white-space:nowrap}
+.hx-top{position:absolute;left:4px;right:4px;top:4px;display:flex;justify-content:space-between;gap:12px;align-items:center;pointer-events:none;z-index:2}
+#hxHint{font-size:13px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:8px}
+#hxHint::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff2a1c;box-shadow:0 0 0 4px rgba(255,42,28,.25);animation:hxp 1.8s infinite}
+@keyframes hxp{50%{box-shadow:0 0 0 9px rgba(255,42,28,0)}}
+.hx.open #hxHint{opacity:0}
+#hxToggle{pointer-events:auto;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;font:600 13px Onest,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#hxToggle[aria-pressed=true]{background:#d01c2b;box-shadow:none}
+#hxCtl{position:relative;flex:none;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.hx-g{display:grid;gap:6px}.hx-g>span{font-size:12px;color:rgba(255,255,255,.55)}.hx-g>span b{color:#fff;font-weight:600;margin-left:4px}
+.hx-seg{display:flex;background:rgba(0,0,0,.35);border-radius:999px;padding:3px}
+.hx-seg button{min-height:36px;min-width:44px;padding:0 13px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.75);font:500 13px Onest,sans-serif;cursor:pointer}
+.hx-seg button[aria-pressed=true]{background:#fff;color:#15171a;font-weight:600}
+.hx-col{flex:1 1 300px}.hx-sw{display:flex;flex-wrap:wrap;gap:5px}
+.hx-sw button{width:22px;height:22px;border-radius:8px;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -6px 10px -6px rgba(0,0,0,.5)}
+.hx-sw button[aria-pressed=true]{box-shadow:0 0 0 2px #17181b,0 0 0 4px #ff4a55}
+#hxFallback{position:absolute;inset:0;border-radius:20px;background:url(img/hero-poster.jpg) center/cover}
+.hx:not(.ready) #hxCtl,.hx.nogl #hxCtl,.hx.nogl .hx-top{display:none}
+.hx button:focus-visible{outline:3px solid #ff4a55;outline-offset:2px}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.hx-copy{display:contents}.hero h1{order:1;margin-bottom:0}.hero .lead{order:2;margin:0}.hx{order:3}.hero .acts{order:4;margin-top:4px}.stats{order:5;margin-top:8px}.hx{height:auto;min-height:0}.hx-stage{flex:none;height:min(max(56vh,360px),560px)}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#hxToggle{white-space:nowrap;min-height:36px;padding:0 13px;font-size:12px}#hxHint{font-size:12px;max-width:50%}.hx-lab{max-width:56%;padding:7px 10px 7px 34px}.hx-lab i{left:8px;top:7px;width:18px;height:18px;line-height:18px}.hx-lab .n{font-size:12.5px}.hx-lab.act .d{font-size:12px}#hxCtl{gap:10px 14px}.hx-seg button{padding:0 10px}}
 </style>
 <section class="hero" id="bosh">
- <img src="img/hero.webp" alt="Red Roof sendvich panel zavodi binosi, Navoiy" width="1920" height="1080" fetchpriority="high">
- <video id="hv" muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" aria-hidden="true" data-hd="img/hero.mp4" data-sd="img/hero-720.mp4"></video>
  <div class="wrap">
-  <h1 data-i="h1">Sendvich panellar va profnastil — <b>ishlab chiqaruvchidan</b></h1>
-  <p class="lead" data-i="hlead">Navoiy viloyatidagi 3 ta zavodimizda devor va tom sendvich panellari hamda profnastil ishlab chiqaramiz. Vositachilarsiz zavod narxi, barqaror sifat va O'zbekistonning 12 viloyatiga yetkazib berish.</p>
-  <div class="acts"><a class="btn r" href="#aloqa" data-i="cta2">Narxini hisoblatish</a><a class="btn o" href="#mahsulotlar" data-i="cta3">Mahsulotlarni ko'rish</a></div>
-  <div class="stats">
-   <div><b>2018</b><span data-i="s1">yildan beri bozorda</span></div>
-   <div><b>3</b><span data-i="s2">ta zavod Navoiy viloyatida</span></div>
-   <div><b>12</b><span data-i="s3">viloyatga yetkazib berish</span></div>
-   <div><b>450+</b><span data-i="s4">topshirilgan obyekt</span></div>
+  <div class="hx-copy">
+   <h1 data-i="h1">Sendvich panellar va profnastil — <b>ishlab chiqaruvchidan</b></h1>
+   <p class="lead" data-i="hlead">Navoiy viloyatidagi 3 ta zavodimizda devor va tom sendvich panellari hamda profnastil ishlab chiqaramiz. Vositachilarsiz zavod narxi, barqaror sifat va O'zbekistonning 12 viloyatiga yetkazib berish.</p>
+   <div class="acts"><a class="btn r" href="#aloqa" data-i="cta2">Narxini hisoblatish</a><a class="btn o" href="#mahsulotlar" data-i="cta3">Mahsulotlarni ko'rish</a></div>
+   <div class="stats">
+    <div><b>2018</b><span data-i="s1">yildan beri bozorda</span></div>
+    <div><b>3</b><span data-i="s2">ta zavod Navoiy viloyatida</span></div>
+    <div><b>12</b><span data-i="s3">viloyatga yetkazib berish</span></div>
+    <div><b>450+</b><span data-i="s4">topshirilgan obyekt</span></div>
+   </div>
+  </div>
+  <div class="hx" id="hx" aria-label="Sendvich panelning 3D modeli: qatlamlar va texnik ma'lumotlar">
+   <div class="hx-stage">
+    <div id="hxFallback" hidden role="img" aria-label="Red Roof sendvich panel zavodi"></div>
+    <canvas id="hxCanvas" aria-hidden="true"></canvas>
+    <svg id="hxLines" aria-hidden="true"></svg>
+    <div id="hxLabels"></div>
+    <div class="hx-top"><span id="hxHint"></span><button type="button" id="hxToggle" aria-pressed="false"></button></div>
+   </div>
+   <div id="hxCtl"></div>
   </div>
  </div>
 </section>
@@ -708,15 +753,12 @@ document.getElementById('form').addEventListener('submit',e=>{
  const done=ok=>{if(ok){m.textContent=t._sent;m.classList.add('on')}else{m.textContent=t._nocopy+'\n\n'+lines;m.style.whiteSpace='pre-wrap';m.classList.remove('on')}};
  (navigator.clipboard?navigator.clipboard.writeText(lines).then(()=>true,()=>false):Promise.resolve(false)).then(done);
 });
-{const v=document.getElementById('hv');
- const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,slow=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
- if(v&&!calm&&!slow){v.src=innerWidth*(devicePixelRatio||1)>1400?v.dataset.hd:v.dataset.sd;
-  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
-  const p=v.play();if(p&&p.catch)p.catch(()=>{});
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()})).observe(v)}}
 let start='uz';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('rr-lang')||'uz'}catch(e){}
 setLang(T[start]?start:'uz');
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="js/hero3d.js" defer></script>
 </body>
 </html>
