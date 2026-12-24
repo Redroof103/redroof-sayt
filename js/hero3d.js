@@ -15,7 +15,7 @@ let R3;try{R3=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true,pres
 if(!R3.getContext()){fail();return}
 
 /* ---------------- data (only the specifications given by Red Roof) ---------------- */
-const RAL=[["9003","#ECECE7"],["9002","#D7D5CB"],["9010","#F1ECE1"],["7004","#9B9B9B"],["7040","#9DA1AA"],["7024","#474A50"],["9005","#151618"],["3005","#5E2129"],["3009","#642424"],["3020","#BB1E10"],["3011","#781F19"],["1019","#A48F7A"]];
+const RAL=[["9003","#ECECE7"],["9002","#D7D5CB"],["9010","#F1ECE1"],["7004","#9B9B9B"],["7040","#9DA1AA"],["7024","#474A50"],["9005","#151618"],["3005","#5E2129"],["3009","#642424"],["3020","#BB1E10"],["3011","#781F19"],["5005","#154889"]];
 const TH=[50,75,100];
 const TXT={
  uz:{type:"Panel turi",roof:"Tom",wall:"Devor",core:"Izolyatsiya",basalt:"Bazalt",eps:"EPS",th:"Qalinligi",col:"Rang",hint:"Panel ustiga kursorni olib boring",hintT:"Qatlamlarni ko'rish uchun panelga teging",open:"Qatlamlarni ko'rsatish",close:"Panelni yig'ish",mm:"mm",
