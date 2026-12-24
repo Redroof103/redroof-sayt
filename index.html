@@ -150,8 +150,8 @@ p{margin:0}
 .hx-seg{display:flex;background:rgba(0,0,0,.35);border-radius:999px;padding:3px}
 .hx-seg button{min-height:36px;min-width:44px;padding:0 13px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.75);font:500 13px Onest,sans-serif;cursor:pointer}
 .hx-seg button[aria-pressed=true]{background:#fff;color:#15171a;font-weight:600}
-.hx-col{flex:1 1 300px}.hx-sw{display:flex;flex-wrap:wrap;gap:5px}
-.hx-sw button{width:22px;height:22px;border-radius:8px;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -6px 10px -6px rgba(0,0,0,.5)}
+.hx-col{flex:1 1 300px}.hx-sw{display:flex;flex-wrap:wrap;gap:4px}
+.hx-sw button{width:21px;height:21px;border-radius:8px;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -6px 10px -6px rgba(0,0,0,.5)}
 .hx-sw button[aria-pressed=true]{box-shadow:0 0 0 2px #17181b,0 0 0 4px #ff4a55}
 #hxFallback{position:absolute;inset:0;border-radius:20px;background:url(img/hero-poster.jpg) center/cover}
 .hx:not(.ready) #hxCtl,.hx.nogl #hxCtl,.hx.nogl .hx-top{display:none}
@@ -292,7 +292,7 @@ p{margin:0}
    <ul>
     <li data-i="cf1">4 xil bino turi</li>
     <li data-i="cf2">O'lchamlar metrgacha aniq</li>
-    <li data-i="cf3">12 ta RAL rang va chiziqlar</li>
+    <li data-i="cf3">13 ta RAL rang va chiziqlar</li>
     <li data-i="cf4">Qalinlik va to'ldiruvchi tanlash</li>
     <li data-i="cf5">m², dona va og'irlik hisobi</li>
     <li data-i="cf6">Loyihani havola bilan ulashish</li>
@@ -367,12 +367,12 @@ p{margin:0}
 </section>
 
 <style>
-.ral{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:40px}
+.ral{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:40px}
 .ral div{font-size:13px}
 .ral i{display:block;aspect-ratio:1;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);margin-bottom:8px}
 .ral b{display:block;font-weight:600;font-size:14px}.ral span{color:var(--mut)}
-@media(max-width:720px){.ral{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:420px){.ral{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.ral{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:420px){.ral{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 </style>
 <section class="band" id="ranglar">
  <div class="wrap">
@@ -623,7 +623,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}footer a{text-decoration:none}fo
 <script>
 {
 const T={
-ru:{n7:"Сэндвич-панели",n8:"Профнастил",see:"Смотреть в 3D и выбрать",n6:"3D-конфигуратор",ck3:"Новинка · 3D-конфигуратор",ch3:"Соберите здание в 3D — запросите цену в один клик",cl3:"Выберите размеры, цвет и панель для склада, цеха или холодильника. Площадь сэндвич-панелей, количество и масса считаются сразу, а готовый проект уходит менеджеру в Telegram.",cf1:"4 типа зданий",cf2:"Размеры с точностью до метра",cf3:"12 цветов RAL и полосы",cf4:"Выбор толщины и наполнителя",cf5:"Расчёт м², штук и массы",cf6:"Ссылка на проект для коллег",cb3:"Открыть 3D-конфигуратор",cp3:"Попробовать →",n1:"Продукция",n2:"Почему мы",n3:"Проекты",n4:"О компании",n5:"Контакты",cta:"Узнать цену",
+ru:{n7:"Сэндвич-панели",n8:"Профнастил",see:"Смотреть в 3D и выбрать",n6:"3D-конфигуратор",ck3:"Новинка · 3D-конфигуратор",ch3:"Соберите здание в 3D — запросите цену в один клик",cl3:"Выберите размеры, цвет и панель для склада, цеха или холодильника. Площадь сэндвич-панелей, количество и масса считаются сразу, а готовый проект уходит менеджеру в Telegram.",cf1:"4 типа зданий",cf2:"Размеры с точностью до метра",cf3:"13 цветов RAL и полосы",cf4:"Выбор толщины и наполнителя",cf5:"Расчёт м², штук и массы",cf6:"Ссылка на проект для коллег",cb3:"Открыть 3D-конфигуратор",cp3:"Попробовать →",n1:"Продукция",n2:"Почему мы",n3:"Проекты",n4:"О компании",n5:"Контакты",cta:"Узнать цену",
 h1:"Сэндвич-панели и профнастил — <b>от производителя</b>",hlead:"На 3 заводах в Навоийской области мы производим стеновые и кровельные сэндвич-панели и профнастил. Заводская цена без посредников, стабильное качество и доставка в 12 областей Узбекистана.",cta2:"Рассчитать стоимость",cta3:"Смотреть продукцию",s1:"на рынке с этого года",s2:"завода в Навоийской области",s3:"областей доставки",s4:"сданных объектов",
 pk:"Продукция",ph:"Сэндвич-панели и профнастил для любого объекта",pl:"Толщины от 50 до 200 мм, два наполнителя — базальтовая вата и пенополистирол, палитра RAL и полный набор доборных элементов. Панели режем в размер проекта — до 12 метров.",
 p1t:"Стеновые сэндвич-панели",p1d:"Скрытый замок, ровная плоскость фасада. Монтаж вертикально и горизонтально.",k1:"Толщина",k2:"Рабочая ширина",k3:"Длина",k4:"Наполнитель",k4v:"Базальтовая вата / пенополистирол",k5:"Обшивка",k5v:"0,4–0,6 мм, сталь с полимером",ask:"Запросить цену",
@@ -646,7 +646,7 @@ fo:"Заявка на заказ и расчёт",f1:"Ваше имя",f2:"Те�
 ft:"© 2026 Red Roof. Сэндвич-панели · Профнастил · Тунекабонд. Навои, Узбекистан.",
 _title:"Сэндвич-панели и профнастил в Навои — завод Red Roof",_err:"Укажите имя и телефон.",_sent:"Текст заявки скопирован. Выберите менеджера ниже и вставьте его в чат Telegram.",_nocopy:"Скопируйте текст заявки вручную и отправьте менеджеру в Telegram:",
 use:["Перегородки, навесы","Неотапливаемые склады","Цеха, ангары","Отапливаемые здания","Холодильные камеры","Низкотемпературные склады"],fill:{mv:"Негорючая, класс А1",eps:"Лёгкий и доступный"},u:["м²·К/Вт","кг/м²","м"],lab:["металл","утеплитель","металл"]},
-en:{n7:"Sandwich panels",n8:"Profiled sheets",see:"View in 3D and choose",n6:"3D configurator",ck3:"New · 3D configurator",ch3:"Build your building in 3D — request a price in one click",cl3:"Choose the size, colours and panels for a warehouse, workshop or cold store. Panel area, piece count and weight are calculated instantly, and the finished project goes to our manager on Telegram.",cf1:"4 building types",cf2:"Dimensions to the metre",cf3:"12 RAL colours and stripes",cf4:"Thickness and core choice",cf5:"m², pieces and weight",cf6:"Share the project by link",cb3:"Open the 3D configurator",cp3:"Try it →",n1:"Products",n2:"Why us",n3:"Projects",n4:"About",n5:"Contact",cta:"Get a price",
+en:{n7:"Sandwich panels",n8:"Profiled sheets",see:"View in 3D and choose",n6:"3D configurator",ck3:"New · 3D configurator",ch3:"Build your building in 3D — request a price in one click",cl3:"Choose the size, colours and panels for a warehouse, workshop or cold store. Panel area, piece count and weight are calculated instantly, and the finished project goes to our manager on Telegram.",cf1:"4 building types",cf2:"Dimensions to the metre",cf3:"13 RAL colours and stripes",cf4:"Thickness and core choice",cf5:"m², pieces and weight",cf6:"Share the project by link",cb3:"Open the 3D configurator",cp3:"Try it →",n1:"Products",n2:"Why us",n3:"Projects",n4:"About",n5:"Contact",cta:"Get a price",
 h1:"Sandwich panels and profiled sheets — <b>direct from the manufacturer</b>",hlead:"Our 3 plants in Navoi region produce wall and roof sandwich panels and profiled steel sheets. Factory prices with no middlemen, consistent quality and delivery to 12 regions of Uzbekistan.",cta2:"Get a quote",cta3:"See products",s1:"on the market since",s2:"plants in Navoi region",s3:"regions we deliver to",s4:"completed sites",
 pk:"Products",ph:"Sandwich panels and profiled sheets for any building",pl:"Thicknesses from 50 to 200 mm, two cores — basalt wool and EPS, RAL colours and a full set of flashings. Panels are cut to your project length — up to 12 metres.",
 p1t:"Wall sandwich panels",p1d:"Hidden-fix joint and a flat façade. Vertical or horizontal installation.",k1:"Thickness",k2:"Working width",k3:"Length",k4:"Core",k4v:"Basalt wool / EPS",k5:"Facing",k5v:"0.4–0.6 mm coated steel",ask:"Request a price",
@@ -677,7 +677,7 @@ T.uz=Object.assign({},UZX);els.forEach(e=>{T.uz[e.dataset.i]??=e.innerHTML});
 let L='uz';
 const D=[[50,2.27,10.6,16.0,3],[80,3.64,11.9,20.4,4],[100,4.55,12.8,23.3,4.5],[120,5.45,13.6,26.2,5],[150,6.82,14.9,30.6,6],[200,9.09,17.0,38.0,6]];
 let ti=3,fl='mv';
-const RAL=[["9003","#ECECE7",["Signal oq","Сигнальный белый","Signal white"]],["9002","#D7D5CB",["Och kulrang","Светло-серый","Grey white"]],["9010","#F1ECE1",["Toza oq","Чисто белый","Pure white"]],["7004","#9B9B9B",["Signal kulrang","Сигнальный серый","Signal grey"]],["7040","#9DA1AA",["Deraza kulrang","Оконный серый","Window grey"]],["7016","#383E42",["Antratsit","Антрацитово-серый","Anthracite"]],["9005","#151618",["Qora","Чёрный","Black"]],["3005","#5E2129",["Vino qizil","Винно-красный","Wine red"]],["3009","#642424",["Oksid qizil","Оксид красный","Oxide red"]],["3020","#BB1E10",["Transport qizil","Транспортный красный","Traffic red"]],["3011","#781F19",["Jigarrang-qizil","Коричнево-красный","Brown red"]],["1019","#A48F7A",["Kulrang-bej","Серо-бежевый","Grey beige"]]];
+const RAL=[["9003","#ECECE7",["Signal oq","Сигнальный белый","Signal white"]],["9002","#D7D5CB",["Och kulrang","Светло-серый","Grey white"]],["9010","#F1ECE1",["Toza oq","Чисто белый","Pure white"]],["7004","#9B9B9B",["Signal kulrang","Сигнальный серый","Signal grey"]],["7040","#9DA1AA",["Deraza kulrang","Оконный серый","Window grey"]],["7016","#383E42",["Antratsit","Антрацитово-серый","Anthracite"]],["9005","#151618",["Qora","Чёрный","Black"]],["3005","#5E2129",["Vino qizil","Винно-красный","Wine red"]],["3009","#642424",["Oksid qizil","Оксид красный","Oxide red"]],["3020","#BB1E10",["Transport qizil","Транспортный красный","Traffic red"]],["3011","#781F19",["Jigarrang-qizil","Коричнево-красный","Brown red"]],["1019","#A48F7A",["Kulrang-bej","Серо-бежевый","Grey beige"]],["7024","#474A50",["Grafit kulrang","Графитовый серый","Graphite grey"]]];
 const li=()=>['uz','ru','en'].indexOf(L);
 const fmt=n=>L==='en'?String(n):String(n).replace('.',',');
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
