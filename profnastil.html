@@ -2,11 +2,26 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<script>/* language: each language has its own URL (/, /ru/, /en/); remember the visitor's choice */
+(function(){var p=location.pathname,sub=/\/(ru|en)\/[^\/]*$/.test(p),cur=document.documentElement.lang,pg=p.split('/').pop()||'';if(pg==='index.html')pg='';
+window.rrLangURL=function(l){return ((sub?'../':'')+(l==='uz'?'':l+'/')+pg)||'./'};
+try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('rr-lang');if(q)localStorage.setItem('rr-lang',q);
+if(s&&s!==cur&&/^(uz|ru|en)$/.test(s)&&!/bot|crawl|spider|slurp|lighthouse|inspect/i.test(navigator.userAgent))location.replace(rrLangURL(s)+location.hash)}catch(e){}})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profnastil va aksessuarlari — Red Roof, Navoiy</title>
 <meta name="description" content="Red Roof profnastili (С8, С10, С20, С21, НС35, Н60) va aksessuarlari: tarnov (lotok), konyok, qor ushlagich, endova, kozirok, suv quvuri. 3D da ko'ring, RAL rang va o'lchamni tanlang, narx so'rang.">
 <meta name="keywords" content="profnastil, profnastil narxi, profnastil Navoiy, tarnov, lotok, konyok, qor ushlagich, endova, kozirok, профнастил, профнастил Навои, водосточный лоток, конёк, снегозадержатель, ендова, козырёк">
 <link rel="canonical" href="https://redroof.uz/profnastil.html">
+<link rel="alternate" hreflang="uz" href="https://redroof.uz/profnastil.html">
+<link rel="alternate" hreflang="ru" href="https://redroof.uz/ru/profnastil.html">
+<link rel="alternate" hreflang="en" href="https://redroof.uz/en/profnastil.html">
+<link rel="alternate" hreflang="x-default" href="https://redroof.uz/profnastil.html">
+<meta property="og:url" content="https://redroof.uz/profnastil.html">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Profnastil va aksessuarlari — Red Roof, Navoiy">
 <meta property="og:description" content="Red Roof profnastili (С8, С10, С20, С21, НС35, Н60) va aksessuarlari: tarnov (lotok), konyok, qor ushlagich, endova, kozirok, suv quvuri. 3D da ko'ring, RAL rang va o'lchamni tanlang, narx so'rang.">
 <meta property="og:image" content="https://redroof.uz/img/hero.webp">
@@ -258,7 +273,7 @@ msg:"Hello! Price request from the Red Roof website:",
 pnote:{sendvich:"Weight uses a steel density of 7850 kg/m³. Standard trim length is 2 m; other sizes and colours to order.",profnastil:"Sheets and accessories are formed from 1250 mm coil; weight = blank × length × thickness × 7850 kg/m³. Profile sizes are standard; the manager provides exact drawings."}}};
 
 /* ---------- state ---------- */
-let L='uz';try{const l=localStorage.getItem('rr-lang');if(T[l])L=l}catch(e){}
+let L=T[document.documentElement.lang]?document.documentElement.lang:'uz';
 const ST={};ITEMS.forEach(it=>{const s={col:it.kind==='panel'?1:(it.kind==='sheet'?8:8),t:it.kind==='panel'?3:2,len:it.kind==='panel'?6:(it.kind==='sheet'?6:2),qty:10,fill:0,th:2};(it.par||[]).forEach(p=>s[p.k]=p.def);ST[it.id]=s});
 let CUR=ITEMS[0].id;
 const h=location.hash.slice(1);if(ITEMS.some(i=>i.id===h))CUR=h;
@@ -360,11 +375,10 @@ function cartText(){const a=cartGet();return [T[L].msg,'',...a.map((x,i)=>(i+1)+
 function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;
  document.querySelectorAll('[data-i]').forEach(e=>{let v=t[e.dataset.i];if(v&&typeof v==='object')v=v[PAGE];if(v!=null)e.textContent=v});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- try{localStorage.setItem('rr-lang',l)}catch(e){}
  $('tgBtns').innerHTML=TG.map((n,i)=>`<button class="btn tgm" type="button" data-tg="${i}">${TGI}${n[1]}</button>`).join('');
  renderCat();renderOpt();renderCart()}
 let rq=false;function changed(rebuild=true){renderOpt();if(rebuild&&!rq){rq=true;requestAnimationFrame(()=>{rq=false;if(window.__rr)window.__rr.build()})}}
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(l===document.documentElement.lang)return;try{localStorage.setItem('rr-lang',l)}catch(x){}location.href=window.rrLangURL?rrLangURL(l)+location.hash:'?lang='+l});
 $('catBox').addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(!b)return;CUR=b.dataset.it;try{history.replaceState(null,'','#'+CUR)}catch(e2){}
  document.querySelectorAll('[data-it]').forEach(x=>x.setAttribute('aria-pressed',x===b));changed();if(window.__rr)window.__rr.view('iso',false,true)});
 $('opt').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=ST[CUR],k=b.dataset.p,v=+b.dataset.v;if(k==='lenI')s.len=[1,2,2.5,3][v];else s[k]=v;

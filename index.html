@@ -2,6 +2,13 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<script>/* language: each language has its own URL (/, /ru/, /en/); remember the visitor's choice */
+(function(){var p=location.pathname,sub=/\/(ru|en)\/[^\/]*$/.test(p),cur=document.documentElement.lang,pg=p.split('/').pop()||'';if(pg==='index.html')pg='';
+window.rrLangURL=function(l){return ((sub?'../':'')+(l==='uz'?'':l+'/')+pg)||'./'};
+try{var q=new URLSearchParams(location.search).get('lang'),s=q||localStorage.getItem('rr-lang');if(q)localStorage.setItem('rr-lang',q);
+if(s&&s!==cur&&/^(uz|ru|en)$/.test(s)&&!/bot|crawl|spider|slurp|lighthouse|inspect/i.test(navigator.userAgent))location.replace(rrLangURL(s)+location.hash)}catch(e){}})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sendvich panellar va profnastil Navoiy — Red Roof zavodi</title>
 <meta name="description" content="Red Roof — sendvich panellar va profnastil ishlab chiqaruvchi zavod. Navoiyda 3 ta zavod, 2018-yildan beri. Devor va tom sendvich panellari 50–200 mm, bazalt paxta va penoplast. O'zbekistonning 12 viloyatiga yetkazib berish. Zavod narxida.">
@@ -9,16 +16,18 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://redroof.uz/">
 <link rel="alternate" hreflang="uz" href="https://redroof.uz/">
-<link rel="alternate" hreflang="ru" href="https://redroof.uz/?lang=ru">
-<link rel="alternate" hreflang="en" href="https://redroof.uz/?lang=en">
+<link rel="alternate" hreflang="ru" href="https://redroof.uz/ru/">
+<link rel="alternate" hreflang="en" href="https://redroof.uz/en/">
 <link rel="alternate" hreflang="x-default" href="https://redroof.uz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Red Roof">
+<meta property="og:url" content="https://redroof.uz/">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Sendvich panellar va profnastil — Red Roof zavodi, Navoiy">
 <meta property="og:description" content="Ishlab chiqaruvchidan sendvich panellar va profnastil. 3 ta zavod, 12 viloyatga yetkazib berish.">
 <meta property="og:image" content="https://redroof.uz/img/hero.webp">
-<meta property="og:locale" content="uz_UZ">
-<meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d01c2b">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -737,11 +746,10 @@ function setLang(l){
  els.forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.innerHTML=v});
  document.documentElement.lang=l;document.title=t._title;
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- try{localStorage.setItem('rr-lang',l)}catch(e){}
  const m=document.getElementById('okmsg');m.classList.remove('on');m.style.whiteSpace='';
  draw();ral();
 }
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;if(l===document.documentElement.lang)return;try{localStorage.setItem('rr-lang',l)}catch(x){}location.href=window.rrLangURL?rrLangURL(l)+location.hash:'?lang='+l});
 const burger=document.getElementById('burger'),nav=document.getElementById('nav');
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
@@ -753,8 +761,7 @@ document.getElementById('form').addEventListener('submit',e=>{
  const done=ok=>{if(ok){m.textContent=t._sent;m.classList.add('on')}else{m.textContent=t._nocopy+'\n\n'+lines;m.style.whiteSpace='pre-wrap';m.classList.remove('on')}};
  (navigator.clipboard?navigator.clipboard.writeText(lines).then(()=>true,()=>false):Promise.resolve(false)).then(done);
 });
-let start='uz';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('rr-lang')||'uz'}catch(e){}
-setLang(T[start]?start:'uz');
+setLang(T[document.documentElement.lang]?document.documentElement.lang:'uz');
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
